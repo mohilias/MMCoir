@@ -41,9 +41,7 @@ export const products: Product[] = [
       'Compatible with soil, manure, and other amendments',
     ],
     specifications: [
-      { label: 'pH', value: '5.2 – 6.8' },
-      { label: 'EC (Electrical Conductivity)', value: '<0.5 mS/cm (washed)' },
-      { label: 'Moisture Content', value: '< 20%' },
+      { label: 'pH', value: '5.2 – 6.8 (neutral to slightly acidic)' },
       { label: 'Water Retention', value: 'Up to 8× own volume' },
       { label: 'Reuse Life', value: 'Up to 4 years' },
       { label: 'Decomposition', value: 'Begins after 10 years' },
@@ -64,8 +62,8 @@ export const products: Product[] = [
       'Home gardening',
     ],
     packaging: [
-      '5 kg compressed blocks',
-      '650 g compressed bricks',
+      'Compressed blocks',
+      'Compressed bricks',
       'Loose bulk supply available',
       'Custom packaging on request',
     ],
@@ -93,8 +91,6 @@ export const products: Product[] = [
     ],
     specifications: [
       { label: 'pH', value: 'Neutral (balanced)' },
-      { label: 'Size', value: 'Uniform chips (custom sizes available)' },
-      { label: 'Moisture Content', value: '< 20%' },
       { label: 'Nature', value: '100% organic, biodegradable' },
       { label: 'Pest Resistance', value: 'Termite and pest resistant' },
       { label: 'Durability', value: 'Slow decomposition, long-lasting' },
@@ -113,7 +109,7 @@ export const products: Product[] = [
       'Home and balcony gardening',
     ],
     packaging: [
-      'Standard sacks (20–25 kg)',
+      'Bagged / sacked supply',
       'Compressed blocks available',
       'Bulk supply on request',
       'Custom packaging on request',
