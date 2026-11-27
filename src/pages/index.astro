@@ -292,6 +292,15 @@ const whyItems = [
                 <div class="app-scan" aria-hidden="true"></div>
                 <div class="app-grade" aria-hidden="true"></div>
               </div>
+              <!-- HUD targeting brackets -->
+              <div class="app-hud" aria-hidden="true">
+                <span class="hud-corner hud-tl"></span>
+                <span class="hud-corner hud-tr"></span>
+                <span class="hud-corner hud-bl"></span>
+                <span class="hud-corner hud-br"></span>
+              </div>
+              <!-- Index number -->
+              <div class="app-idx" aria-hidden="true">{String(i + 1).padStart(2, '0')}</div>
               <div class="app-label">
                 <span class="app-label-text">{app.label}</span>
               </div>
@@ -1096,24 +1105,28 @@ const whyItems = [
     .apps-grid { grid-template-columns: repeat(2, 1fr); gap: 0.875rem; }
   }
 
+  /* Entry: materialize out of digital depth */
   .app-card-wrap {
-    perspective: 900px;
     opacity: 0;
-    transform: translateY(50px) rotateX(16deg) scale(0.94);
+    transform: scale(0.78) perspective(900px) translateZ(-140px);
+    filter: blur(6px) brightness(1.5);
     transition:
-      opacity 0.65s cubic-bezier(0.16, 1, 0.3, 1) var(--app-delay, 0ms),
-      transform 0.65s cubic-bezier(0.16, 1, 0.3, 1) var(--app-delay, 0ms);
+      opacity 0.75s cubic-bezier(0.16, 1, 0.3, 1) var(--app-delay, 0ms),
+      transform 0.75s cubic-bezier(0.16, 1, 0.3, 1) var(--app-delay, 0ms),
+      filter 0.6s ease var(--app-delay, 0ms);
   }
 
   .app-card-wrap.app-revealed {
     opacity: 1;
-    transform: translateY(0) rotateX(0deg) scale(1);
+    transform: scale(1) perspective(900px) translateZ(0);
+    filter: blur(0) brightness(1);
   }
 
   @media (prefers-reduced-motion: reduce) {
     .app-card-wrap {
       opacity: 1;
       transform: none;
+      filter: none;
       transition: none;
     }
   }
@@ -1124,18 +1137,19 @@ const whyItems = [
     overflow: hidden;
     border: 1px solid rgba(255,255,255,0.09);
     box-shadow: 0 16px 48px rgba(0,0,0,0.5);
-    aspect-ratio: 1 / 1;
+    aspect-ratio: 4 / 3;
     transform-style: preserve-3d;
     will-change: transform;
     transition: border-color 0.35s, box-shadow 0.35s;
   }
 
   .app-card:hover {
-    border-color: rgba(0,255,148,0.4);
+    border-color: rgba(0,255,148,0.5);
     box-shadow:
-      0 28px 80px rgba(0,0,0,0.65),
-      0 0 0 1px rgba(0,255,148,0.14),
-      0 0 48px rgba(0,255,148,0.1);
+      0 32px 90px rgba(0,0,0,0.7),
+      0 0 0 1px rgba(0,255,148,0.18),
+      0 0 60px rgba(0,255,148,0.12),
+      0 0 120px rgba(0,212,255,0.05);
   }
 
   .app-img-wrap {
@@ -1147,54 +1161,116 @@ const whyItems = [
   .app-img {
     width: 100%; height: 100%;
     object-fit: cover;
-    filter: brightness(0.72) saturate(1.1);
+    filter: brightness(0.68) saturate(1.1);
     transition: transform 0.75s cubic-bezier(0.16, 1, 0.3, 1), filter 0.5s;
     will-change: transform;
   }
 
   .app-card:hover .app-img {
-    transform: scale(1.12);
-    filter: brightness(0.9) saturate(1.3);
+    transform: scale(1.06);
+    filter: brightness(0.85) saturate(1.3);
   }
 
-  /* Scan beam passes through card on hover */
+  /* Thin laser scan line */
   .app-scan {
     position: absolute;
     left: 0; right: 0;
-    height: 55%;
-    top: -55%;
-    background: linear-gradient(
-      180deg,
+    height: 2px;
+    top: -2px;
+    background: linear-gradient(90deg,
       transparent 0%,
-      rgba(0,255,148,0.06) 25%,
-      rgba(0,255,148,0.2) 50%,
-      rgba(0,212,255,0.08) 75%,
+      rgba(0,255,148,0.4) 20%,
+      rgba(0,255,255,1) 50%,
+      rgba(0,212,255,0.4) 80%,
       transparent 100%
     );
+    box-shadow: 0 0 8px rgba(0,255,200,0.7), 0 0 20px rgba(0,212,255,0.4);
     pointer-events: none;
     opacity: 0;
   }
 
   .app-card:hover .app-scan {
     opacity: 1;
-    animation: appScan 1.5s cubic-bezier(0.37, 0, 0.63, 1) forwards;
+    animation: appScan 1.4s cubic-bezier(0.37, 0, 0.63, 1) forwards;
   }
 
   @keyframes appScan {
-    from { top: -55%; opacity: 1; }
-    to   { top: 110%; opacity: 0.4; }
+    0%   { top: -2px; opacity: 0; }
+    8%   { opacity: 1; }
+    92%  { opacity: 1; }
+    100% { top: calc(100% + 2px); opacity: 0; }
   }
 
-  /* Dark-to-transparent grade from bottom */
+  /* Dark grade from bottom */
   .app-grade {
     position: absolute;
     inset: 0;
     background: linear-gradient(
       180deg,
+      rgba(4,9,26,0.08) 0%,
       transparent 30%,
-      rgba(4,9,26,0.92) 100%
+      rgba(4,9,26,0.88) 100%
     );
     pointer-events: none;
+    transition: background 0.4s;
+  }
+
+  .app-card:hover .app-grade {
+    background: linear-gradient(
+      180deg,
+      rgba(4,9,26,0.08) 0%,
+      transparent 25%,
+      rgba(4,9,26,0.95) 100%
+    );
+  }
+
+  /* HUD targeting brackets */
+  .app-hud {
+    position: absolute;
+    inset: 0;
+    z-index: 4;
+    pointer-events: none;
+  }
+
+  .hud-corner {
+    position: absolute;
+    width: 0; height: 0;
+    border-color: #00FF94;
+    border-style: solid;
+    opacity: 0;
+    transition:
+      opacity 0.25s ease,
+      width 0.35s cubic-bezier(0.16, 1, 0.3, 1) 0.06s,
+      height 0.35s cubic-bezier(0.16, 1, 0.3, 1) 0.06s;
+    filter: drop-shadow(0 0 4px rgba(0,255,148,0.8));
+  }
+
+  .app-card:hover .hud-corner {
+    opacity: 1;
+    width: 18px; height: 18px;
+  }
+
+  .hud-tl { top: 10px; left: 10px; border-width: 2px 0 0 2px; }
+  .hud-tr { top: 10px; right: 10px; border-width: 2px 2px 0 0; }
+  .hud-bl { bottom: 10px; left: 10px; border-width: 0 0 2px 2px; }
+  .hud-br { bottom: 10px; right: 10px; border-width: 0 2px 2px 0; }
+
+  /* HUD index number */
+  .app-idx {
+    position: absolute;
+    top: 14px; left: 36px;
+    z-index: 5;
+    font-size: 0.6rem;
+    font-weight: 700;
+    color: rgba(0,255,148,0.0);
+    letter-spacing: 0.12em;
+    font-family: var(--font-display);
+    transition: color 0.25s 0.1s;
+    pointer-events: none;
+  }
+
+  .app-card:hover .app-idx {
+    color: rgba(0,255,148,0.85);
   }
 
   /* Label at bottom */
@@ -1202,18 +1278,24 @@ const whyItems = [
     position: absolute;
     bottom: 0; left: 0; right: 0;
     padding: 0.9rem 1rem;
-    z-index: 2;
+    z-index: 3;
   }
 
   .app-label-text {
     display: block;
     font-family: var(--font-display);
-    font-size: 0.875rem;
+    font-size: 0.9rem;
     font-weight: 700;
     color: #FFFFFF;
     letter-spacing: -0.01em;
     line-height: 1.2;
-    text-shadow: 0 2px 10px rgba(0,0,0,0.6);
+    text-shadow: 0 2px 10px rgba(0,0,0,0.7);
+    transition: color 0.3s, text-shadow 0.3s;
+  }
+
+  .app-card:hover .app-label-text {
+    color: #00FF94;
+    text-shadow: 0 0 20px rgba(0,255,148,0.5), 0 2px 10px rgba(0,0,0,0.7);
   }
 
   /* ============ SHARED: SHIMMER + 3D ============ */
