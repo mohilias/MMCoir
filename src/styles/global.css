@@ -795,7 +795,6 @@ select.form-input option:disabled {
    ============================================================ */
 .hero-section {
   position: relative;
-  min-height: calc(100svh + 5rem);
   display: flex;
   align-items: center;
   overflow: hidden;
