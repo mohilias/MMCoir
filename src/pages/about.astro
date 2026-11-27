@@ -1,0 +1,455 @@
+---
+import Layout from '../layouts/Layout.astro';
+import { site } from '../config/site';
+import { u } from '../utils/url';
+
+const pillars = [
+  {
+    title: 'Our Mission',
+    icon: `<path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0zm6 3a2 2 0 11-4 0 2 2 0 014 0zM7 10a2 2 0 11-4 0 2 2 0 014 0z"/>`,
+    desc: 'To provide 100% quality coir products to the widest variety of businesses — empowering growers and agricultural enterprises globally.',
+  },
+  {
+    title: 'Our Vision',
+    icon: `<path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"/><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z"/>`,
+    desc: 'To empower producers to achieve maximum yields in global horticulture by supplying organic growing media derived from coconut husks.',
+  },
+  {
+    title: 'Our Strategy',
+    icon: `<path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z"/>`,
+    desc: 'We prioritise our customers above all, tailoring products to their specific needs. Our commitment to quality and timely delivery has built lasting client relationships.',
+  },
+  {
+    title: 'Our Goal',
+    icon: `<path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 21v-4m0 0V5a2 2 0 012-2h6.5l1 1H21l-3 6 3 6h-8.5l-1-1H5a2 2 0 00-2 2zm9-13.5V9"/>`,
+    desc: 'To emerge as one of the largest and foremost exporters of coir-based products in India — serving global horticulture and agricultural markets with premium quality.',
+  },
+];
+
+const expertise = [
+  { label: 'Coco Peat Specialists', icon: '🌱' },
+  { label: 'Export-Focused', icon: '🌍' },
+  { label: 'Sustainable Production', icon: '♻️' },
+  { label: 'Custom Packaging', icon: '📦' },
+  { label: 'On-Time Delivery', icon: '⏱️' },
+  { label: 'Quality Assured', icon: '✅' },
+];
+---
+
+<Layout
+  title="About Us"
+  description="Learn about MM Coir Products — a trusted manufacturer and exporter of premium coco peat and coco husk products from Coimbatore, India."
+>
+
+  <!-- Page Hero -->
+  <section class="page-hero" aria-label="About MM Coir Products">
+    <div class="container page-hero-content">
+      <nav aria-label="Breadcrumb" class="breadcrumb mb-6">
+        <a href={u('/')}>Home</a>
+        <span class="breadcrumb-sep" aria-hidden="true">›</span>
+        <span aria-current="page">About Us</span>
+      </nav>
+      <span class="section-label" style="color: var(--color-green-300);">Who We Are</span>
+      <h1 class="text-white mt-2 max-w-2xl">
+        A Trusted Partner in Coir Manufacturing
+      </h1>
+      <p class="text-green-100 mt-4 max-w-xl leading-relaxed">
+        MM Coir Products is based in Coimbatore, Tamil Nadu — the heart of India's
+        coconut processing industry. We manufacture and export premium coco peat
+        and coco husk products to growers and distributors worldwide.
+      </p>
+    </div>
+  </section>
+
+  <!-- Company Overview -->
+  <section class="section-pad bg-white" aria-labelledby="overview-heading">
+    <div class="container">
+      <div class="grid lg:grid-cols-2 gap-16 items-center">
+        <div>
+          <span class="section-label">Our Story</span>
+          <h2 class="section-title mt-2" id="overview-heading">
+            Rooted in Sustainable Coir Manufacturing
+          </h2>
+          <div class="space-y-5 mt-6 text-gray-600 leading-relaxed">
+            <p>
+              MM Coir Products is a trusted partner in the world of Coco Peat and
+              Coco Husk — a leading exporter dedicated to providing the highest quality
+              coir growing media to horticulture and agriculture markets globally.
+            </p>
+            <p>
+              Operating from our manufacturing facility in Coimbatore, Tamil Nadu,
+              we leverage the region's rich coconut processing heritage and skilled
+              workforce to produce consistent, premium coir products for professional
+              growers, nurseries, and distributors.
+            </p>
+            <p>
+              Every product we manufacture is 100% natural and organic, produced
+              from sustainable coconut by-products — supporting both our customers'
+              growing success and broader environmental stewardship.
+            </p>
+          </div>
+
+          <div class="mt-8 grid grid-cols-3 gap-6">
+            {[
+              { label: 'Products', value: '2+' },
+              { label: 'Applications', value: '11+' },
+              { label: 'Markets Served', value: 'Global' },
+            ].map((stat, i) => (
+              <div class="stat-box text-center p-4 rounded-xl" data-delay={String(i * 110)} style="background: rgba(0,255,148,0.07); border: 1px solid rgba(0,255,148,0.15);">
+                <div class="stat-value text-2xl font-bold" style="font-family: var(--font-display); color: var(--color-green-400);">{stat.value}</div>
+                <div class="text-xs mt-1 font-medium" style="color: rgba(255,255,255,0.5);">{stat.label}</div>
+              </div>
+            ))}
+          </div>
+        </div>
+
+        <div class="relative">
+          <div class="rounded-2xl overflow-hidden shadow-xl">
+            <img
+              src={u('/images/3.jpeg')}
+              alt="MM Coir Products manufacturing and packaging"
+              class="w-full h-96 object-cover"
+              loading="lazy"
+              width="600"
+              height="384"
+            />
+          </div>
+          <!-- Expertise tags -->
+          <div class="exp-card absolute -bottom-6 left-0 right-0 mx-6 rounded-2xl p-5" style="background: rgba(13,26,56,0.9); backdrop-filter: blur(16px); border: 1px solid rgba(255,255,255,0.1); box-shadow: 0 20px 50px rgba(0,0,0,0.5);">
+            <div class="exp-badges-wrap flex flex-wrap gap-2 justify-center">
+              {expertise.map((item, i) => (
+                <span class="exp-badge text-xs font-medium px-3 py-1.5 rounded-full" data-i={String(i)} style="color: rgba(255,255,255,0.7); background: rgba(0,255,148,0.08); border: 1px solid rgba(0,255,148,0.18);">
+                  {item.icon} {item.label}
+                </span>
+              ))}
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Mission / Vision / Strategy / Goal -->
+  <section class="section-pad" style="background: var(--color-cream);" aria-labelledby="pillars-heading">
+    <div class="container">
+      <div class="text-center mb-14">
+        <span class="section-label">What Drives Us</span>
+        <h2 class="section-title" id="pillars-heading">Mission, Vision &amp; Values</h2>
+      </div>
+
+      <div class="grid sm:grid-cols-2 gap-8 max-w-4xl mx-auto">
+        {pillars.map((p, i) => (
+          <div
+            class="pillar-card rounded-2xl p-8"
+            data-from={i % 2 === 0 ? 'left' : 'right'}
+            data-delay={String((i % 2) * 150)}
+            style="background: rgba(255,255,255,0.04); border: 1px solid rgba(255,255,255,0.08); backdrop-filter: blur(16px);"
+          >
+            <div class="pc-scan" aria-hidden="true"></div>
+            <div class="pc-corners" aria-hidden="true"></div>
+            <div class="pillar-icon-wrap">
+              <div class="w-12 h-12 rounded-xl flex items-center justify-center" style="background: rgba(0,255,148,0.1); border: 1px solid rgba(0,255,148,0.22);">
+                <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true" style="color: var(--color-green-400);">
+                  <Fragment set:html={p.icon} />
+                </svg>
+              </div>
+            </div>
+            <h3 class="font-bold text-lg mb-3" style="font-family: var(--font-display); color: #fff;">{p.title}</h3>
+            <p class="leading-relaxed text-sm" style="color: rgba(255,255,255,0.55);">{p.desc}</p>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- Why Choose Us -->
+  <section class="section-pad bg-white" aria-labelledby="why-about-heading">
+    <div class="container">
+      <div class="text-center mb-14">
+        <span class="section-label">Our Strengths</span>
+        <h2 class="section-title" id="why-about-heading">Why Choose MM Coir Products</h2>
+      </div>
+
+      <div class="grid md:grid-cols-2 lg:grid-cols-4 gap-6">
+        {[
+          { title: 'Quality Assurance', desc: 'Premium-quality coconut coir products to customers worldwide, offering extended durability through reliable production processes.', accent: 'rgba(0,255,148,', bar: 'rgba(0,255,148,0.75)', glow: 'rgba(0,255,148,0.08)' },
+          { title: 'Innovation',        desc: 'The latest machinery utilised in all stages of production ensures customers receive orders on time with superior quality.',         accent: 'rgba(255,184,0,',  bar: 'rgba(255,184,0,0.75)',  glow: 'rgba(255,184,0,0.08)'  },
+          { title: 'Sustainability',    desc: 'Dedicated to manufacturing to the highest standards — transforming coconut by-products into sustainable growing media.',         accent: 'rgba(0,255,148,', bar: 'rgba(0,255,148,0.75)', glow: 'rgba(0,255,148,0.08)' },
+          { title: 'Global Reach',      desc: 'Committed to excellence, we cater to clients worldwide with top-notch coir products wherever your growing operations take you.', accent: 'rgba(0,212,255,', bar: 'rgba(0,212,255,0.75)', glow: 'rgba(0,212,255,0.08)' },
+        ].map((item, i) => (
+          <div
+            class="strength-card p-7 rounded-2xl"
+            data-delay={String(i * 90)}
+            style={`background: rgba(255,255,255,0.04); border: 1px solid ${item.accent}0.18); backdrop-filter: blur(16px); --s-bar: ${item.bar}; --s-glow: ${item.glow};`}
+          >
+            <div class="sc-scan" aria-hidden="true"></div>
+            <span class="strength-badge inline-block text-xs font-bold uppercase tracking-wider px-3 py-1 rounded-full mb-4" style={`color: white; background: ${item.accent}0.12); border: 1px solid ${item.accent}0.25);`}>
+              {item.title}
+            </span>
+            <p class="text-sm leading-relaxed" style="color: rgba(255,255,255,0.55);">{item.desc}</p>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- CTA -->
+  <section class="section-pad" style="background: var(--color-green-900);" aria-label="Contact MM Coir Products">
+    <div class="container text-center">
+      <span class="section-label" style="color: var(--color-green-300);">Start a Conversation</span>
+      <h2 class="text-white mt-2 mb-4">Interested in Our Products?</h2>
+      <p class="text-green-100 max-w-lg mx-auto mb-10">
+        Reach out to discuss product specifications, packaging, pricing,
+        and delivery options for your business.
+      </p>
+      <div class="flex flex-wrap justify-center gap-4">
+        <a href={u('/contact/')} class="btn btn-gold">Contact Us</a>
+        <a href={u('/products/')} class="btn btn-white">View Products</a>
+      </div>
+    </div>
+  </section>
+
+</Layout>
+
+<style>
+/* ===================================================================
+   STAT BOXES
+   =================================================================== */
+.stat-box {
+  opacity: 0;
+  transform: translateY(28px);
+  transition: opacity 0.5s cubic-bezier(0.16,1,0.3,1),
+              transform 0.5s cubic-bezier(0.16,1,0.3,1);
+}
+.stat-box.sb-in { opacity: 1; transform: none !important; }
+.stat-box.sb-in .stat-value {
+  animation: statGlow 2.8s ease-in-out infinite;
+}
+@keyframes statGlow {
+  0%, 100% { text-shadow: 0 0 6px rgba(0,255,148,0.2); }
+  50%       { text-shadow: 0 0 24px rgba(0,255,148,0.75), 0 0 48px rgba(0,255,148,0.25); }
+}
+
+/* ===================================================================
+   EXPERTISE BADGES
+   =================================================================== */
+.exp-badge {
+  opacity: 0;
+  transform: translateY(12px) scale(0.88);
+  transition: opacity 0.38s cubic-bezier(0.16,1,0.3,1),
+              transform 0.38s cubic-bezier(0.16,1,0.3,1),
+              color 0.3s, background 0.3s, border-color 0.3s, box-shadow 0.3s;
+}
+.exp-badge.eb-in {
+  opacity: 1;
+  transform: none;
+}
+.exp-badge.badge-lit {
+  color: #fff !important;
+  background: rgba(0,255,148,0.22) !important;
+  border-color: rgba(0,255,148,0.6) !important;
+  box-shadow: 0 0 16px rgba(0,255,148,0.4), inset 0 0 10px rgba(0,255,148,0.08);
+}
+
+/* ===================================================================
+   PILLAR CARDS — Mission / Vision / Strategy / Goal
+   =================================================================== */
+.pillar-card {
+  position: relative;
+  overflow: hidden;
+  opacity: 0;
+  transition: opacity 0.65s cubic-bezier(0.16,1,0.3,1),
+              transform 0.65s cubic-bezier(0.16,1,0.3,1);
+}
+.pillar-card[data-from="left"]  { transform: translateX(-52px) translateY(16px); }
+.pillar-card[data-from="right"] { transform: translateX(52px) translateY(16px); }
+.pillar-card.p-in { opacity: 1; transform: none !important; }
+
+/* Scan beam sweeps downward on entry */
+.pc-scan {
+  position: absolute; left: 0; right: 0;
+  height: 110px;
+  background: linear-gradient(180deg,
+    transparent 0%,
+    rgba(0,255,148,0.08) 40%,
+    rgba(0,255,148,0.04) 60%,
+    transparent 100%);
+  top: -110px; z-index: 2; pointer-events: none;
+}
+.pillar-card.p-in .pc-scan {
+  animation: pcBeam 4s cubic-bezier(0.4,0,0.2,1) 0.08s infinite;
+}
+@keyframes pcBeam {
+  0%   { top: -110px; opacity: 0; }
+  4%   { opacity: 1; }
+  65%  { top: 108%; opacity: 0.8; }
+  70%  { top: 108%; opacity: 0; }
+  100% { top: -110px; opacity: 0; }
+}
+
+/* Corner HUD brackets (top-left + bottom-right) */
+.pc-corners { position: absolute; inset: 0; pointer-events: none; z-index: 1; }
+.pc-corners::before,
+.pc-corners::after {
+  content: ''; position: absolute;
+  width: 0; height: 0;
+  transition: width 0.22s ease 0.3s, height 0.22s ease 0.52s;
+}
+.pc-corners::before {
+  top: 10px; left: 10px;
+  border-top: 1.5px solid rgba(0,255,148,0.5);
+  border-left: 1.5px solid rgba(0,255,148,0.5);
+}
+.pc-corners::after {
+  bottom: 10px; right: 10px;
+  border-bottom: 1.5px solid rgba(0,255,148,0.5);
+  border-right: 1.5px solid rgba(0,255,148,0.5);
+}
+.pillar-card.p-in .pc-corners::before,
+.pillar-card.p-in .pc-corners::after { width: 22px; height: 22px; }
+
+/* Icon orbit ring (dashed, rotating) */
+.pillar-icon-wrap { position: relative; display: inline-block; margin-bottom: 1.25rem; }
+.pillar-icon-wrap::after {
+  content: ''; position: absolute;
+  inset: -7px; border-radius: 18px;
+  border: 1.5px dashed rgba(0,255,148,0.45);
+  border-right-color: transparent;
+  opacity: 0; pointer-events: none;
+}
+.pillar-card.p-in .pillar-icon-wrap::after {
+  animation: orbitShow 0.3s 0.55s ease forwards,
+             orbitSpin 4s 0.85s linear infinite;
+}
+@keyframes orbitShow { to { opacity: 1; } }
+@keyframes orbitSpin  { to { transform: rotate(360deg); } }
+
+/* ===================================================================
+   STRENGTH CARDS — Why Choose MM Coir Products
+   =================================================================== */
+.strength-card {
+  position: relative;
+  overflow: hidden;
+  opacity: 0;
+  transform: translateY(55px) scale(0.97);
+  transition: opacity 0.55s cubic-bezier(0.16,1,0.3,1),
+              transform 0.55s cubic-bezier(0.16,1,0.3,1);
+}
+.strength-card.s-in { opacity: 1; transform: none !important; }
+
+/* Left accent bar grows from bottom to top */
+.strength-card::before {
+  content: ''; position: absolute; left: 0; top: 0; bottom: 0;
+  width: 2px; background: var(--s-bar, rgba(0,255,148,0.75));
+  transform: scaleY(0); transform-origin: bottom;
+  transition: transform 0.45s cubic-bezier(0.16,1,0.3,1) 0.28s;
+  border-radius: 0 2px 2px 0;
+}
+.strength-card.s-in::before { transform: scaleY(1); }
+
+/* Scan beam */
+.sc-scan {
+  position: absolute; left: 0; right: 0;
+  height: 70px;
+  background: linear-gradient(180deg,
+    transparent 0%,
+    var(--s-glow, rgba(0,255,148,0.07)) 50%,
+    transparent 100%);
+  top: -70px; z-index: 2; pointer-events: none;
+}
+.strength-card.s-in .sc-scan {
+  animation: scBeam 3.5s cubic-bezier(0.4,0,0.2,1) 0.1s infinite;
+}
+@keyframes scBeam {
+  0%   { top: -70px; opacity: 0; }
+  5%   { opacity: 1; }
+  65%  { top: 108%; opacity: 0.8; }
+  72%  { top: 108%; opacity: 0; }
+  100% { top: -70px; opacity: 0; }
+}
+
+/* Badge one-shot shimmer */
+.strength-badge { position: relative; overflow: hidden; }
+.strength-badge::after {
+  content: ''; position: absolute; inset: 0;
+  background: linear-gradient(105deg,
+    transparent 20%,
+    rgba(255,255,255,0.45) 50%,
+    transparent 80%);
+  transform: translateX(-130%); pointer-events: none;
+}
+.strength-card.s-in .strength-badge::after {
+  animation: badgeShimmer 3s ease 0.55s infinite;
+}
+@keyframes badgeShimmer {
+  0%   { transform: translateX(-130%); }
+  35%  { transform: translateX(130%); }
+  100% { transform: translateX(130%); }
+}
+</style>
+
+<script>
+  // Stat boxes
+  const statBoxes = document.querySelectorAll('.stat-box');
+  if (statBoxes.length) {
+    const sbObs = new IntersectionObserver((entries) => {
+      entries.forEach(e => {
+        if (!e.isIntersecting) return;
+        const delay = parseInt(e.target.dataset.delay) || 0;
+        setTimeout(() => e.target.classList.add('sb-in'), delay);
+        sbObs.unobserve(e.target);
+      });
+    }, { threshold: 0.2 });
+    statBoxes.forEach(c => sbObs.observe(c));
+  }
+
+  // Expertise badges — stagger entry then sequential scanner glow
+  const badgesWrap = document.querySelector('.exp-badges-wrap');
+  const expBadges = document.querySelectorAll('.exp-badge');
+  if (badgesWrap && expBadges.length) {
+    const ebObs = new IntersectionObserver((entries) => {
+      if (!entries[0].isIntersecting) return;
+      expBadges.forEach((b, i) => {
+        setTimeout(() => b.classList.add('eb-in'), i * 100);
+      });
+      setTimeout(() => {
+        let idx = 0;
+        setInterval(() => {
+          expBadges.forEach(b => b.classList.remove('badge-lit'));
+          expBadges[idx].classList.add('badge-lit');
+          idx = (idx + 1) % expBadges.length;
+        }, 850);
+      }, expBadges.length * 100 + 400);
+      ebObs.unobserve(entries[0].target);
+    }, { threshold: 0.3 });
+    ebObs.observe(badgesWrap);
+  }
+
+  // Pillar cards (Mission / Vision / Strategy / Goal)
+  const pillarCards = document.querySelectorAll('.pillar-card');
+  if (pillarCards.length) {
+    const pObs = new IntersectionObserver((entries) => {
+      entries.forEach(e => {
+        if (!e.isIntersecting) return;
+        const delay = parseInt(e.target.dataset.delay) || 0;
+        setTimeout(() => e.target.classList.add('p-in'), delay);
+        pObs.unobserve(e.target);
+      });
+    }, { threshold: 0.14 });
+    pillarCards.forEach(c => pObs.observe(c));
+  }
+
+  // Strength cards (Why Choose)
+  const strengthCards = document.querySelectorAll('.strength-card');
+  if (strengthCards.length) {
+    const sObs = new IntersectionObserver((entries) => {
+      entries.forEach(e => {
+        if (!e.isIntersecting) return;
+        const delay = parseInt(e.target.dataset.delay) || 0;
+        setTimeout(() => e.target.classList.add('s-in'), delay);
+        sObs.unobserve(e.target);
+      });
+    }, { threshold: 0.12 });
+    strengthCards.forEach(c => sObs.observe(c));
+  }
+</script>

@@ -1,0 +1,29 @@
+---
+import Layout from '../layouts/Layout.astro';
+import { u } from '../utils/url';
+---
+
+<Layout
+  title="Page Not Found"
+  description="The page you were looking for could not be found."
+  noindex={true}
+>
+  <section class="min-h-screen flex items-center justify-center py-20" style="background: var(--color-cream);">
+    <div class="container text-center max-w-lg">
+      <div class="text-8xl font-bold mb-4" style="font-family: var(--font-display); color: var(--color-green-200);">
+        404
+      </div>
+      <div class="w-20 h-1 bg-green-700 mx-auto mb-8 rounded-full"></div>
+      <h1 class="text-2xl font-bold mb-4 text-gray-900">Page Not Found</h1>
+      <p class="text-gray-600 leading-relaxed mb-10">
+        Sorry, the page you were looking for doesn't exist or may have been moved.
+        Let's get you back on track.
+      </p>
+      <div class="flex flex-wrap justify-center gap-4">
+        <a href={u('/')} class="btn btn-primary">Go to Homepage</a>
+        <a href={u('/products/')} class="btn btn-outline">View Products</a>
+        <a href={u('/contact/')} class="btn btn-outline">Contact Us</a>
+      </div>
+    </div>
+  </section>
+</Layout>

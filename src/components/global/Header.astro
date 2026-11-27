@@ -1,0 +1,222 @@
+---
+import { site, nav } from '../../config/site';
+import { u, stripBase } from '../../utils/url';
+
+const rawPath = stripBase(Astro.url.pathname);
+---
+
+<header
+  id="site-header"
+  class="fixed top-0 left-0 right-0 z-50 transition-all duration-300"
+>
+  <div class="container">
+    <div class="flex items-center justify-between h-20">
+      <!-- Logo -->
+      <a href={u('/')} class="flex items-center gap-3 shrink-0" aria-label="MM Coir Products — Home">
+        <img
+          src={u(site.logo)}
+          alt={site.logoAlt}
+          width="48"
+          height="48"
+          class="h-12 w-auto"
+          loading="eager"
+        />
+        <div class="hidden sm:block">
+          <div class="font-bold text-sm leading-tight text-white" id="logo-name" style="font-family: var(--font-display); text-shadow: 0 1px 8px rgba(0,0,0,0.6);">
+            MM Coir Products
+          </div>
+          <div class="text-xs" id="logo-sub" style="color: rgba(228,245,236,0.70); text-shadow: 0 1px 6px rgba(0,0,0,0.5);">
+            Natural &amp; Organic Coir
+          </div>
+        </div>
+      </a>
+
+      <!-- Desktop Nav -->
+      <nav aria-label="Main navigation" class="hidden lg:flex items-center gap-7">
+        {nav.map((item) => (
+          item.children ? (
+            <div class="relative group">
+              <button
+                class="nav-link flex items-center gap-1.5 header-nav-item"
+                aria-haspopup="true"
+                aria-expanded="false"
+              >
+                {item.label}
+                <svg class="w-3 h-3 transition-transform group-hover:rotate-180" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M19 9l-7 7-7-7" />
+                </svg>
+              </button>
+              <div
+                class="absolute top-full left-1/2 -translate-x-1/2 mt-3 w-48 shadow-2xl opacity-0 invisible group-hover:opacity-100 group-hover:visible transition-all duration-200 py-1"
+                style="background: var(--color-raised); border: 1px solid var(--color-border); border-radius: var(--radius-sm);"
+                role="menu"
+              >
+                {item.children.map((child) => (
+                  <a
+                    href={u(child.href)}
+                    class="block px-4 py-2.5 text-sm font-medium transition-colors dropdown-item"
+                    role="menuitem"
+                    aria-current={rawPath === child.href || rawPath.startsWith(child.href) ? 'page' : undefined}
+                  >
+                    {child.label}
+                  </a>
+                ))}
+              </div>
+            </div>
+          ) : (
+            <a
+              href={u(item.href)}
+              class="nav-link header-nav-item"
+              aria-current={rawPath === item.href || (item.href !== '/' && rawPath.startsWith(item.href)) ? 'page' : undefined}
+            >
+              {item.label}
+            </a>
+          )
+        ))}
+        <a href={u('/contact/')} class="btn btn-primary text-sm">Get in Touch</a>
+      </nav>
+
+      <!-- Mobile menu button -->
+      <button
+        id="mobile-menu-btn"
+        class="lg:hidden flex flex-col gap-1.5 p-2.5"
+        aria-label="Open menu"
+        aria-expanded="false"
+        aria-controls="mobile-menu"
+        style="color: var(--color-text);"
+      >
+        <span class="w-5 h-px bg-current transition-all duration-300" id="hb1"></span>
+        <span class="w-5 h-px bg-current transition-all duration-300" id="hb2"></span>
+        <span class="w-4 h-px bg-current transition-all duration-300 ml-auto" id="hb3"></span>
+      </button>
+    </div>
+  </div>
+
+  <!-- Mobile Menu -->
+  <div
+    id="mobile-menu"
+    class="lg:hidden absolute top-full left-0 right-0 shadow-2xl"
+    style="background: var(--color-raised); border-top: 1px solid var(--color-border);"
+    role="dialog"
+    aria-label="Mobile navigation"
+    hidden
+  >
+    <div class="container py-4">
+      {nav.map((item) => (
+        item.children ? (
+          <div style="border-bottom: 1px solid var(--color-border);" class="last:border-0">
+            <div class="text-xs py-2 px-2 pt-3 font-semibold" style="color: var(--color-text-muted); letter-spacing: 0.08em;">
+              {item.label}
+            </div>
+            {item.children.map((child) => (
+              <a
+                href={u(child.href)}
+                class="block px-4 py-2.5 text-sm font-medium transition-colors mobile-link"
+                aria-current={rawPath === child.href ? 'page' : undefined}
+              >
+                {child.label}
+              </a>
+            ))}
+          </div>
+        ) : (
+          <a
+            href={u(item.href)}
+            class="block py-3 px-2 font-medium text-sm transition-colors mobile-link"
+            style="border-bottom: 1px solid var(--color-border);"
+            aria-current={rawPath === item.href ? 'page' : undefined}
+          >
+            {item.label}
+          </a>
+        )
+      ))}
+      <div class="pt-4 pb-2">
+        <a href={u('/contact/')} class="btn btn-primary w-full justify-center">Get in Touch</a>
+      </div>
+    </div>
+  </div>
+</header>
+
+<!-- Spacer for fixed header -->
+<div class="h-20"></div>
+
+<style>
+  #site-header {
+    background: rgba(4, 9, 26, 0);
+    backdrop-filter: blur(0px);
+    border-bottom: 1px solid transparent;
+  }
+
+  #site-header.scrolled {
+    background: rgba(4, 9, 26, 0.92) !important;
+    backdrop-filter: blur(20px) saturate(160%) !important;
+    border-bottom: 1px solid var(--color-border) !important;
+  }
+
+  .header-nav-item {
+    color: rgba(228, 245, 236, 0.65);
+  }
+
+  .header-nav-item:hover,
+  .header-nav-item[aria-current='page'] {
+    color: var(--color-text);
+  }
+
+  .header-nav-item::after {
+    background-color: var(--color-green-400);
+  }
+
+  .dropdown-item {
+    color: var(--color-text-dim);
+  }
+
+  .dropdown-item:hover {
+    color: var(--color-green-400);
+    background: rgba(0, 216, 122, 0.06);
+  }
+
+  .mobile-link {
+    color: var(--color-text-dim);
+  }
+
+  .mobile-link:hover,
+  .mobile-link[aria-current='page'] {
+    color: var(--color-green-400);
+  }
+</style>
+
+<script>
+  const header = document.getElementById('site-header') as HTMLElement;
+  const btn    = document.getElementById('mobile-menu-btn') as HTMLButtonElement;
+  const menu   = document.getElementById('mobile-menu') as HTMLElement;
+
+  function onScroll() {
+    if (window.scrollY > 60) {
+      header.classList.add('scrolled');
+    } else {
+      header.classList.remove('scrolled');
+    }
+  }
+
+  window.addEventListener('scroll', onScroll, { passive: true });
+  onScroll();
+
+  btn.addEventListener('click', () => {
+    const isOpen = menu.classList.contains('open');
+    if (isOpen) {
+      menu.classList.remove('open');
+      setTimeout(() => { menu.hidden = true; }, 300);
+    } else {
+      menu.hidden = false;
+      requestAnimationFrame(() => menu.classList.add('open'));
+    }
+    btn.setAttribute('aria-expanded', String(!isOpen));
+  });
+
+  document.addEventListener('click', (e) => {
+    if (!header.contains(e.target as Node) && menu.classList.contains('open')) {
+      menu.classList.remove('open');
+      setTimeout(() => { menu.hidden = true; }, 300);
+      btn.setAttribute('aria-expanded', 'false');
+    }
+  });
+</script>

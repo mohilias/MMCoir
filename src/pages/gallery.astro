@@ -1,0 +1,233 @@
+---
+import Layout from '../layouts/Layout.astro';
+import { u } from '../utils/url';
+
+const galleryImages = [
+  { src: '/images/gallery/gallery-01.jpeg', alt: 'Coco peat compressed blocks — MM Coir Products' },
+  { src: '/images/gallery/gallery-02.jpeg', alt: 'Coir manufacturing process' },
+  { src: '/images/gallery/gallery-03.jpeg', alt: 'Coco peat product display' },
+  { src: '/images/gallery/gallery-04.jpg',  alt: 'Coir husk chips natural material' },
+  { src: '/images/gallery/gallery-05.jpg',  alt: 'Compressed coco peat blocks ready for export' },
+  { src: '/images/gallery/gallery-06.jpg',  alt: 'Coir manufacturing facility' },
+  { src: '/images/gallery/gallery-07.jpeg', alt: 'Coco peat product close-up' },
+  { src: '/images/gallery/gallery-08.jpeg', alt: 'Natural coir fibre material' },
+  { src: '/images/gallery/gallery-09.jpeg', alt: 'Coir product processing' },
+  { src: '/images/gallery/gallery-10.jpeg', alt: 'Coco peat bricks and blocks' },
+  { src: '/images/gallery/gallery-11.jpg',  alt: 'Coir husk chips for horticulture' },
+  { src: '/images/gallery/gallery-12.jpg',  alt: 'Natural coco husk material' },
+  { src: '/images/gallery/gallery-13.jpg',  alt: 'Coir product packaging' },
+  { src: '/images/gallery/gallery-14.jpeg', alt: 'Coco peat loose material' },
+  { src: '/images/gallery/gallery-15.jpeg', alt: 'Coir manufacturing and quality control' },
+  { src: '/images/gallery/gallery-16.jpeg', alt: 'Coco peat product variety' },
+  { src: '/images/gallery/gallery-17.jpeg', alt: 'Coir product stacking and storage' },
+  { src: '/images/gallery/gallery-18.jpeg', alt: 'MM Coir Products facility' },
+  { src: '/images/gallery/gallery-19.jpeg', alt: 'Coir product close up' },
+  { src: '/images/gallery/gallery-20.jpeg', alt: 'Natural organic coir material' },
+  { src: '/images/gallery/gallery-21.jpeg', alt: 'Coco husk chips' },
+  { src: '/images/gallery/gallery-22.jpeg', alt: 'Coir product storage and handling' },
+  { src: '/images/gallery/gallery-23.jpeg', alt: 'MM Coir Products coir products' },
+];
+---
+
+<Layout
+  title="Gallery"
+  description="Browse MM Coir Products' gallery of coco peat, coco husk, and manufacturing facility images."
+>
+
+  <!-- Page Hero -->
+  <section class="page-hero" aria-label="MM Coir Products Gallery">
+    <div class="container page-hero-content">
+      <nav aria-label="Breadcrumb" class="breadcrumb mb-6">
+        <a href={u('/')}>Home</a>
+        <span class="breadcrumb-sep" aria-hidden="true">›</span>
+        <span aria-current="page">Gallery</span>
+      </nav>
+      <span class="section-label" style="color: var(--color-green-300);">Our Products &amp; Facility</span>
+      <h1 class="text-white mt-2">Gallery</h1>
+      <p class="text-green-100 mt-4 max-w-xl leading-relaxed">
+        A visual look at our coco peat and coco husk products,
+        manufacturing process, and packaging — straight from our
+        Coimbatore facility.
+      </p>
+    </div>
+  </section>
+
+  <!-- Gallery Grid -->
+  <section class="section-pad bg-white" aria-labelledby="gallery-heading">
+    <div class="container">
+      <div class="text-center mb-12">
+        <span class="section-label">Photo Gallery</span>
+        <h2 class="section-title" id="gallery-heading">Products &amp; Manufacturing</h2>
+        <p class="text-gray-500 mt-3 text-sm">{galleryImages.length} photos · Click any image to enlarge</p>
+      </div>
+
+      <div class="gallery-grid" role="list" aria-label="Gallery images">
+        {galleryImages.map((img, i) => (
+          <div
+            class="gallery-item"
+            role="listitem"
+            data-src={u(img.src)}
+            data-alt={img.alt}
+            tabindex="0"
+            aria-label={`View: ${img.alt}`}
+          >
+            <img
+              src={u(img.src)}
+              alt={img.alt}
+              loading={i < 8 ? 'eager' : 'lazy'}
+              width="400"
+              height="400"
+              class="w-full h-full object-cover"
+            />
+            <div class="overlay" aria-hidden="true">
+              <svg class="w-8 h-8 opacity-80" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0zM10 7v3m0 0v3m0-3h3m-3 0H7"/>
+              </svg>
+            </div>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- Lightbox -->
+  <div id="lightbox" class="lightbox" role="dialog" aria-modal="true" aria-label="Image viewer" aria-hidden="true">
+    <!-- Close -->
+    <button class="lightbox-close" id="lightbox-close" aria-label="Close image viewer">
+      <svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24" aria-hidden="true">
+        <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/>
+      </svg>
+    </button>
+
+    <!-- Prev -->
+    <button class="lightbox-nav" id="lightbox-prev" aria-label="Previous image">
+      <svg width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24" aria-hidden="true">
+        <path stroke-linecap="round" stroke-linejoin="round" d="M15 19l-7-7 7-7"/>
+      </svg>
+    </button>
+
+    <!-- Image stage (3D perspective wrapper) -->
+    <div class="lightbox-stage" id="lightbox-stage">
+      <img id="lightbox-img" src="" alt="" />
+    </div>
+
+    <!-- Next -->
+    <button class="lightbox-nav" id="lightbox-next" aria-label="Next image">
+      <svg width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24" aria-hidden="true">
+        <path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7"/>
+      </svg>
+    </button>
+
+    <!-- Counter -->
+    <div class="lightbox-counter" id="lightbox-counter" aria-live="polite"></div>
+  </div>
+
+  <!-- CTA -->
+  <section class="section-pad" style="background: var(--color-cream);" aria-label="Enquiry CTA">
+    <div class="container text-center">
+      <span class="section-label">Ready to Order?</span>
+      <h2 class="section-title mt-2">Request a Sample or Quote</h2>
+      <p class="section-desc mx-auto mt-4 mb-8">
+        Interested in our products? Contact us or send a WhatsApp message
+        to discuss your requirements, packaging, and pricing.
+      </p>
+      <div class="flex flex-wrap justify-center gap-4">
+        <a href={u('/contact/')} class="btn btn-primary">Contact Us</a>
+        <a href={u('/products/')} class="btn btn-outline">View Products</a>
+      </div>
+    </div>
+  </section>
+
+</Layout>
+
+<script>
+  const items    = Array.from(document.querySelectorAll<HTMLElement>('.gallery-item'));
+  const lightbox = document.getElementById('lightbox')!;
+  const lbStage  = document.getElementById('lightbox-stage')!;
+  const lbImg    = document.getElementById('lightbox-img') as HTMLImageElement;
+  const lbClose  = document.getElementById('lightbox-close')!;
+  const lbPrev   = document.getElementById('lightbox-prev')!;
+  const lbNext   = document.getElementById('lightbox-next')!;
+  const lbCount  = document.getElementById('lightbox-counter')!;
+
+  let currentIndex = 0;
+  let animating = false;
+
+  function updateCounter() {
+    lbCount.textContent = `${currentIndex + 1} / ${items.length}`;
+  }
+
+  function showImage(src: string, alt: string) {
+    lbImg.src = src;
+    lbImg.alt = alt;
+    updateCounter();
+  }
+
+  function openLightbox(index: number) {
+    currentIndex = index;
+    const item = items[index];
+    showImage(item.dataset.src ?? '', item.dataset.alt ?? '');
+    lightbox.classList.add('open');
+    lightbox.setAttribute('aria-hidden', 'false');
+    document.body.style.overflow = 'hidden';
+    lbStage.classList.add('lb-enter');
+    requestAnimationFrame(() => {
+      requestAnimationFrame(() => lbStage.classList.remove('lb-enter'));
+    });
+  }
+
+  function closeLightbox() {
+    lightbox.classList.remove('open');
+    lightbox.setAttribute('aria-hidden', 'true');
+    document.body.style.overflow = '';
+  }
+
+  function navigate(dir: 1 | -1) {
+    if (animating) return;
+    animating = true;
+
+    const exitClass = dir === 1 ? 'lb-exit-left' : 'lb-exit-right';
+    const enterClass = dir === 1 ? 'lb-enter-right' : 'lb-enter-left';
+
+    lbStage.classList.add(exitClass);
+
+    setTimeout(() => {
+      currentIndex = (currentIndex + dir + items.length) % items.length;
+      const item = items[currentIndex];
+      showImage(item.dataset.src ?? '', item.dataset.alt ?? '');
+
+      lbStage.classList.remove(exitClass);
+      lbStage.classList.add(enterClass);
+
+      requestAnimationFrame(() => {
+        requestAnimationFrame(() => {
+          lbStage.classList.remove(enterClass);
+          animating = false;
+        });
+      });
+    }, 220);
+  }
+
+  items.forEach((item, i) => {
+    const handler = () => openLightbox(i);
+    item.addEventListener('click', handler);
+    item.addEventListener('keydown', (e) => {
+      if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); handler(); }
+    });
+  });
+
+  lbPrev.addEventListener('click', () => navigate(-1));
+  lbNext.addEventListener('click', () => navigate(1));
+  lbClose.addEventListener('click', closeLightbox);
+
+  lightbox.addEventListener('click', (e) => {
+    if (e.target === lightbox) closeLightbox();
+  });
+
+  document.addEventListener('keydown', (e) => {
+    if (!lightbox.classList.contains('open')) return;
+    if (e.key === 'Escape')      closeLightbox();
+    if (e.key === 'ArrowRight')  navigate(1);
+    if (e.key === 'ArrowLeft')   navigate(-1);
+  });
+</script>

@@ -1,0 +1,1209 @@
+---
+import Layout from '../layouts/Layout.astro';
+import { site } from '../config/site';
+import { products } from '../config/products';
+import { u } from '../utils/url';
+
+const galleryPreview = [
+  '/images/gallery/gallery-01.jpeg',
+  '/images/gallery/gallery-02.jpeg',
+  '/images/gallery/gallery-03.jpeg',
+  '/images/gallery/gallery-04.jpg',
+  '/images/gallery/gallery-05.jpg',
+  '/images/gallery/gallery-06.jpg',
+];
+
+const whatsappPath = `M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z`;
+
+const whyItems = [
+  {
+    icon: `<svg width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.75" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 12.75L11.25 15 15 9.75M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>`,
+    label: 'Quality assurance',
+    desc: 'Each batch tested for EC, pH, and moisture before dispatch. Consistent parameters, every shipment.'
+  },
+  {
+    icon: `<svg width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.75" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M21 7.5l-9-5.25L3 7.5m18 0l-9 5.25m9-5.25v9l-9 5.25M3 7.5l9 5.25M3 7.5v9l9 5.25m0-9v9"/></svg>`,
+    label: 'Custom packaging',
+    desc: 'Baled, briquetted, loose-fill — packaged to your specification. Private-label available on request.'
+  },
+  {
+    icon: `<svg width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.75" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 21a9.004 9.004 0 008.716-6.747M12 21a9.004 9.004 0 01-8.716-6.747M12 21c2.485 0 4.5-4.03 4.5-9S14.485 3 12 3m0 18c-2.485 0-4.5-4.03-4.5-9S9.515 3 12 3m0 0a8.997 8.997 0 017.843 4.582M12 3a8.997 8.997 0 00-7.843 4.582m15.686 0A11.953 11.953 0 0112 10.5c-2.998 0-5.74-1.1-7.843-2.918m15.686 0A8.959 8.959 0 0121 12c0 .778-.099 1.533-.284 2.253m0 0A17.919 17.919 0 0112 16.5a17.92 17.92 0 01-8.716-2.247m0 0A9.015 9.015 0 013 12c0-1.605.42-3.113 1.157-4.418"/></svg>`,
+    label: 'On-time export',
+    desc: 'Established shipping lanes and logistics partners across 40+ countries. Reliable, documented delivery.'
+  },
+  {
+    icon: `<svg width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.75" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M2.25 21h19.5m-18-18v18m10.5-18v18m6-13.5V21M6.75 6.75h.75m-.75 3h.75m-.75 3h.75m3-6h.75m-.75 3h.75m-.75 3h.75M6.75 21v-3.375c0-.621.504-1.125 1.125-1.125h2.25c.621 0 1.125.504 1.125 1.125V21M3 3h12m-.75 4.5H21m-3.75 3.75h.008v.008h-.008v-.008zm0 3h.008v.008h-.008v-.008zm0 3h.008v.008h-.008v-.008z"/></svg>`,
+    label: 'Direct from source',
+    desc: 'Manufactured at our own facility in Coimbatore. No middlemen — competitive pricing with full supply chain visibility.'
+  },
+];
+---
+
+<Layout title={site.name} description={site.description}>
+
+  <!-- ============ HERO ============ -->
+  <section class="hero-section" aria-label="MM Coir Products">
+
+    <!-- Animated ambient orbs -->
+    <div class="orb orb-green" aria-hidden="true"></div>
+    <div class="orb orb-amber" aria-hidden="true"></div>
+    <div class="orb orb-cyan" aria-hidden="true"></div>
+
+    <!-- Interactive particle canvas -->
+    <canvas id="hero-canvas" class="hero-canvas" aria-hidden="true"></canvas>
+
+    <!-- Grid overlay -->
+    <div class="hero-grid-bg" aria-hidden="true"></div>
+
+    <!-- Vignette -->
+    <div class="hero-vignette" aria-hidden="true"></div>
+
+    <div class="container hero-wrap">
+
+      <!-- Left: copy -->
+      <div class="hero-copy">
+        <div class="hero-badge">
+          <span class="badge-dot"></span>
+          <span>Premium Export · Coimbatore, India</span>
+        </div>
+
+        <h1 class="hero-h1">
+          Nature's<br/>
+          <em class="grad-text">finest fiber.</em>
+        </h1>
+
+        <p class="hero-desc">
+          Premium coco peat and coco husk growing media —
+          manufactured in Coimbatore, exported to 40+ countries worldwide.
+        </p>
+
+        <div class="hero-actions">
+          <a
+            href={`https://wa.me/${site.contact.whatsapp}?text=Hello%2C%20I%27m%20interested%20in%20your%20coir%20products.%20Please%20share%20specifications%20and%20pricing.`}
+            target="_blank"
+            rel="noopener noreferrer"
+            class="btn btn-primary"
+          >
+            <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+              <path d={whatsappPath} />
+            </svg>
+            WhatsApp Enquiry
+          </a>
+          <a href={u('/products/')} class="btn btn-glass">Explore Products</a>
+        </div>
+
+        <!-- Floating mini spec tags -->
+        <div class="hero-spec-row">
+          <div class="spec-tag">EC &lt; 0.5 mS/cm</div>
+          <div class="spec-tag">pH 5.5–6.5</div>
+          <div class="spec-tag">RH &lt; 15%</div>
+        </div>
+      </div>
+
+      <!-- Right: 3D floating product visual -->
+      <div class="hero-visual" aria-hidden="true">
+        <div class="hv-ring ring-1"></div>
+        <div class="hv-ring ring-2"></div>
+
+        <div class="hv-frame">
+          <img
+            src={u(products[0].heroImage)}
+            alt=""
+            class="hv-img"
+            width="340"
+            height="420"
+          />
+          <!-- Cinematic color grade overlay -->
+          <div class="hv-grade"></div>
+
+          <!-- Floating glass data label -->
+          <div class="hv-data-label">
+            <div class="hv-data-row">
+              <span class="hv-key">pH</span>
+              <span class="hv-val">5.5–6.5</span>
+            </div>
+            <div class="hv-sep"></div>
+            <div class="hv-data-row">
+              <span class="hv-key">EC</span>
+              <span class="hv-val">&lt; 0.5</span>
+            </div>
+          </div>
+
+          <!-- Export badge -->
+          <div class="hv-badge-chip">
+            <span class="chip-dot"></span>
+            Export Ready
+          </div>
+        </div>
+      </div>
+
+    </div>
+
+    <!-- Scroll cue -->
+    <div class="scroll-cue" aria-hidden="true">
+      <div class="scroll-line"></div>
+    </div>
+  </section>
+
+  <!-- ============ STATS ============ -->
+  <section class="stats-section" aria-label="At a glance">
+    <div class="container">
+      <div class="stats-row">
+        <div class="stat-glass" data-reveal>
+          <div class="stat-num" data-target="40" data-suffix="+">0</div>
+          <div class="stat-label">Countries served</div>
+        </div>
+        <div class="stat-glass" data-reveal="1">
+          <div class="stat-num" data-target="100" data-suffix="%">0</div>
+          <div class="stat-label">Natural &amp; organic</div>
+        </div>
+        <div class="stat-glass" data-reveal="2">
+          <div class="stat-num" data-target="20" data-suffix="+">0</div>
+          <div class="stat-label">Years manufacturing</div>
+        </div>
+        <div class="stat-glass" data-reveal="3">
+          <div class="stat-num stat-text">Export</div>
+          <div class="stat-label">Ready stock</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ PRODUCTS ============ -->
+  <section class="products-section section-pad" aria-labelledby="products-h">
+    <div class="container">
+      <div class="sec-head" data-reveal>
+        <span class="section-label">Our Products</span>
+        <h2 class="section-title" id="products-h">
+          Two materials.<br/>
+          <em class="grad-text">Infinite growing potential.</em>
+        </h2>
+      </div>
+
+      <div class="prod-cards">
+        {products.map((product, i) => (
+          <div class="prod-card-wrap" data-reveal={String(i)}>
+            <div class="prod-card card-3d">
+              <!-- Full-bleed product image -->
+              <div class="prod-card-img">
+                <img
+                  src={u(product.heroImage)}
+                  alt={product.heroImageAlt}
+                  loading="lazy"
+                  width="600"
+                  height="420"
+                />
+                <div class="prod-card-grade"></div>
+              </div>
+
+              <!-- Glass info panel -->
+              <div class="prod-card-glass">
+                <span class="section-label">{(product as any).type ?? 'Growing media'}</span>
+                <h3 class="prod-name">{product.name}</h3>
+                <p class="prod-desc">{product.shortDescription}</p>
+
+                <ul class="prod-feats">
+                  {product.features.slice(0, 3).map((f) => (
+                    <li class="prod-feat">
+                      <span class="feat-dot"></span>
+                      {f}
+                    </li>
+                  ))}
+                </ul>
+
+                <div class="prod-btns">
+                  <a href={u(product.slug)} class="btn btn-primary">View specifications</a>
+                  <a
+                    href={`https://wa.me/${site.contact.whatsapp}?text=Hello%2C%20I%27m%20interested%20in%20${encodeURIComponent(product.name)}.%20Please%20send%20specifications%20and%20pricing.`}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    class="btn btn-glass"
+                  >
+                    <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                      <path d={whatsappPath} />
+                    </svg>
+                    Enquire
+                  </a>
+                </div>
+              </div>
+
+              <!-- Shimmer on hover -->
+              <div class="card-shimmer" aria-hidden="true"></div>
+            </div>
+          </div>
+        ))}
+      </div>
+
+      <div class="mt-10 text-center">
+        <a href={u('/products/')} class="btn btn-glass">View all products</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ WHY US ============ -->
+  <section class="why-section section-pad" aria-labelledby="why-h">
+    <div class="container">
+      <div class="why-layout">
+        <div class="why-head" data-reveal>
+          <span class="section-label">Why choose us</span>
+          <h2 class="section-title" id="why-h">
+            Built for<br/>
+            <em class="grad-text">professional growers.</em>
+          </h2>
+          <p class="section-desc" style="margin-top: 1.25rem;">
+            From our manufacturing facility in Coimbatore — the coconut heartland of India — we supply consistent, premium growing media to commercial growers across five continents.
+          </p>
+          <a href={u('/about/')} class="btn btn-outline" style="margin-top: 2rem; display: inline-flex;">About us</a>
+        </div>
+
+        <div class="why-grid">
+          {whyItems.map((item, i) => (
+            <div class="why-card card-3d" data-reveal={String(i + 1)}>
+              <div class="why-icon" set:html={item.icon}></div>
+              <div class="why-title">{item.label}</div>
+              <div class="why-desc">{item.desc}</div>
+              <div class="card-shimmer" aria-hidden="true"></div>
+            </div>
+          ))}
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ GALLERY PREVIEW ============ -->
+  <section class="gallery-section section-pad" aria-labelledby="gallery-h">
+    <div class="container">
+      <div class="sh-row" data-reveal>
+        <div>
+          <span class="section-label">Gallery</span>
+          <h2 class="section-title" id="gallery-h">
+            Our facility &amp; <em class="grad-text">products</em>
+          </h2>
+        </div>
+        <a href={u('/gallery/')} class="btn btn-glass hidden sm:inline-flex">View all photos</a>
+      </div>
+
+      <div class="gal-grid">
+        {galleryPreview.map((img, i) => (
+          <a href={u('/gallery/')} class={`gal-item${i === 0 ? ' gal-tall' : ''}`} aria-label="View gallery" data-reveal={String(i % 3)}>
+            <img src={u(img)} alt={`MM Coir Products — facility photo ${i + 1}`} loading="lazy" width="400" height={i === 0 ? 480 : 240} />
+            <div class="gal-overlay">
+              <div class="gal-icon">
+                <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"/>
+                </svg>
+              </div>
+            </div>
+          </a>
+        ))}
+      </div>
+
+      <div class="mt-8 text-center sm:hidden">
+        <a href={u('/gallery/')} class="btn btn-outline">View all photos</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ CTA ============ -->
+  <section class="cta-section" aria-label="Contact MM Coir Products">
+    <!-- Animated mesh background -->
+    <div class="cta-orb cta-orb-1" aria-hidden="true"></div>
+    <div class="cta-orb cta-orb-2" aria-hidden="true"></div>
+
+    <div class="container" style="position: relative; z-index: 2;">
+      <div class="cta-glass" data-reveal>
+        <h2 class="cta-h2">
+          Ready to source<br/>
+          <em class="grad-text">premium coir?</em>
+        </h2>
+        <p class="cta-desc">
+          Specifications, pricing, packaging options — our team responds within one business day.
+        </p>
+        <div class="cta-btns">
+          <a
+            href={`https://wa.me/${site.contact.whatsapp}?text=Hello%2C%20I%27d%20like%20to%20enquire%20about%20your%20coir%20products%20for%20export.%20Please%20share%20specifications%20and%20pricing.`}
+            target="_blank"
+            rel="noopener noreferrer"
+            class="btn btn-primary"
+          >
+            <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+              <path d={whatsappPath} />
+            </svg>
+            Chat on WhatsApp
+          </a>
+          <a href={u('/contact/')} class="btn btn-glass">Send an enquiry</a>
+        </div>
+        <div class="cta-links">
+          <a href={`tel:${site.contact.phone1.replace(/\s/g,'')}`} class="cta-link">{site.contact.phone1}</a>
+          <span style="color: rgba(255,255,255,0.2);">·</span>
+          <a href={`mailto:${site.contact.email}`} class="cta-link">{site.contact.email}</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+</Layout>
+
+<style>
+  /* ============ HERO ============ */
+  .orb {
+    position: absolute;
+    border-radius: 50%;
+    pointer-events: none;
+  }
+  .orb-green {
+    width: 700px; height: 700px;
+    top: -20%; left: -15%;
+    background: radial-gradient(circle, rgba(0, 255, 148, 0.13) 0%, transparent 65%);
+    animation: orbFloat 24s ease-in-out infinite;
+  }
+  .orb-amber {
+    width: 500px; height: 500px;
+    bottom: -15%; right: -10%;
+    background: radial-gradient(circle, rgba(255, 184, 0, 0.09) 0%, transparent 65%);
+    animation: orbFloat2 20s ease-in-out infinite;
+    animation-delay: -7s;
+  }
+  .orb-cyan {
+    width: 350px; height: 350px;
+    top: 35%; right: 25%;
+    background: radial-gradient(circle, rgba(0, 212, 255, 0.07) 0%, transparent 65%);
+    animation: orbFloat3 16s ease-in-out infinite;
+    animation-delay: -12s;
+  }
+
+  .hero-grid-bg {
+    position: absolute;
+    inset: 0;
+    background-image:
+      linear-gradient(to right,  rgba(255,255,255,0.03) 1px, transparent 1px),
+      linear-gradient(to bottom, rgba(255,255,255,0.03) 1px, transparent 1px);
+    background-size: 80px 80px;
+    mask-image: radial-gradient(ellipse 90% 80% at 20% 50%, black 10%, transparent 80%);
+  }
+
+  .hero-vignette {
+    position: absolute;
+    inset: 0;
+    background: radial-gradient(ellipse 80% 70% at 25% 55%, transparent 0%, rgba(4,9,26,0.55) 100%);
+    pointer-events: none;
+    z-index: 5;
+  }
+
+  .hero-wrap {
+    position: relative;
+    z-index: 10;
+    padding-top: 8rem;
+    padding-bottom: 5rem;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 4rem;
+    align-items: center;
+  }
+
+  @media (max-width: 1023px) {
+    .hero-wrap {
+      grid-template-columns: 1fr;
+      gap: 3rem;
+    }
+    .hero-visual { display: none; }
+  }
+
+  /* Hero copy */
+  .hero-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.6rem;
+    font-size: 0.72rem;
+    font-weight: 500;
+    letter-spacing: 0.1em;
+    color: rgba(255,255,255,0.5);
+    background: rgba(255,255,255,0.05);
+    border: 1px solid rgba(255,255,255,0.1);
+    border-radius: 2rem;
+    padding: 0.4rem 1rem;
+    margin-bottom: 2rem;
+    animation: fadeUp 0.8s ease 0.3s both;
+  }
+
+  .badge-dot {
+    width: 7px; height: 7px;
+    border-radius: 50%;
+    background: var(--color-green-400);
+    animation: glowPulse 2.5s ease-in-out infinite;
+    flex-shrink: 0;
+  }
+
+  .hero-h1 {
+    font-family: var(--font-display);
+    font-size: clamp(2.8rem, 8vw, 6.5rem);
+    font-weight: 800;
+    line-height: 0.95;
+    letter-spacing: -0.04em;
+    color: #FFFFFF;
+    margin-bottom: 1.75rem;
+    animation: heroReveal 1.2s cubic-bezier(0.16, 1, 0.3, 1) 0.5s both;
+    clip-path: inset(0 100% 0 0);
+  }
+
+  .hero-desc {
+    font-size: clamp(1rem, 2.5vw, 1.1rem);
+    color: rgba(255,255,255,0.6);
+    max-width: 44ch;
+    line-height: 1.65;
+    margin-bottom: 2.5rem;
+    animation: fadeUp 0.8s ease 1.1s both;
+  }
+
+  .hero-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.875rem;
+    animation: fadeUp 0.8s ease 1.3s both;
+    margin-bottom: 2rem;
+  }
+
+  .hero-spec-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+    animation: fadeUp 0.8s ease 1.5s both;
+  }
+
+  .spec-tag {
+    font-size: 0.72rem;
+    font-weight: 500;
+    color: rgba(255,255,255,0.45);
+    background: rgba(255,255,255,0.04);
+    border: 1px solid rgba(255,255,255,0.08);
+    border-radius: 0.375rem;
+    padding: 0.3rem 0.7rem;
+    letter-spacing: 0.04em;
+  }
+
+  /* Hero right visual */
+  .hero-visual {
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    animation: float3d 7s ease-in-out infinite;
+  }
+
+  .hv-ring {
+    position: absolute;
+    border-radius: 50%;
+    pointer-events: none;
+  }
+  .ring-1 {
+    width: 480px; height: 480px;
+    border: 1px solid rgba(0,255,148,0.12);
+    animation: ringPulse 9s ease-in-out infinite;
+  }
+  .ring-2 {
+    width: 360px; height: 360px;
+    border: 1px solid rgba(0,212,255,0.08);
+    animation: ringPulse2 7s ease-in-out infinite;
+  }
+
+  .hv-frame {
+    position: relative;
+    width: 300px; height: 400px;
+    border-radius: 1.5rem;
+    overflow: hidden;
+    border: 1px solid rgba(255,255,255,0.12);
+    box-shadow:
+      0 50px 120px rgba(0,0,0,0.7),
+      0 0 0 1px rgba(0,255,148,0.08),
+      inset 0 1px 0 rgba(255,255,255,0.1);
+  }
+
+  .hv-img {
+    width: 100%; height: 100%;
+    object-fit: cover;
+    filter: brightness(0.65) saturate(1.3) contrast(1.1);
+  }
+
+  .hv-grade {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(
+      180deg,
+      rgba(0,255,148,0.04) 0%,
+      transparent 35%,
+      rgba(4,9,26,0.7) 100%
+    );
+  }
+
+  .hv-data-label {
+    position: absolute;
+    bottom: 1rem;
+    left: 1rem;
+    right: 1rem;
+    background: rgba(255,255,255,0.08);
+    backdrop-filter: blur(16px);
+    -webkit-backdrop-filter: blur(16px);
+    border: 1px solid rgba(255,255,255,0.14);
+    border-radius: 0.875rem;
+    padding: 0.75rem 1rem;
+    display: flex;
+    align-items: center;
+    gap: 0;
+    z-index: 2;
+  }
+
+  .hv-sep {
+    width: 1px; height: 2rem;
+    background: rgba(255,255,255,0.12);
+    margin: 0 1rem;
+  }
+
+  .hv-data-row { display: flex; flex-direction: column; }
+  .hv-key { font-size: 0.6rem; color: rgba(255,255,255,0.45); font-weight: 500; letter-spacing: 0.1em; }
+  .hv-val { font-size: 0.9rem; color: var(--color-green-400); font-weight: 700; font-family: var(--font-display); }
+
+  .hv-badge-chip {
+    position: absolute;
+    top: 1rem; right: 1rem;
+    background: rgba(0,255,148,0.1);
+    backdrop-filter: blur(10px);
+    border: 1px solid rgba(0,255,148,0.3);
+    border-radius: 2rem;
+    padding: 0.35rem 0.75rem;
+    display: flex;
+    align-items: center;
+    gap: 0.4rem;
+    font-size: 0.62rem;
+    font-weight: 600;
+    letter-spacing: 0.08em;
+    color: var(--color-green-400);
+    text-transform: uppercase;
+    z-index: 2;
+  }
+
+  .chip-dot {
+    width: 5px; height: 5px;
+    border-radius: 50%;
+    background: var(--color-green-400);
+    animation: glowPulse 2s ease-in-out infinite;
+  }
+
+  /* Scroll cue */
+  .scroll-cue {
+    position: absolute;
+    bottom: 2rem;
+    left: 50%;
+    transform: translateX(-50%);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    animation: fadeUp 0.6s ease 2s both;
+    z-index: 10;
+  }
+
+  .scroll-line {
+    width: 1px; height: 56px;
+    background: linear-gradient(to bottom, var(--color-green-400), transparent);
+    animation: scrollPulse 2.5s ease-in-out infinite;
+  }
+
+  /* ============ STATS ============ */
+  .stats-section {
+    padding: 0 0 3rem;
+  }
+
+  .stats-row {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 1rem;
+  }
+
+  @media (max-width: 767px) {
+    .stats-row { grid-template-columns: repeat(2, 1fr); }
+  }
+
+  .stat-glass {
+    background: rgba(255,255,255,0.04);
+    backdrop-filter: blur(16px);
+    -webkit-backdrop-filter: blur(16px);
+    border: 1px solid rgba(255,255,255,0.08);
+    border-radius: 1.25rem;
+    padding: 1.75rem 1.5rem;
+    text-align: center;
+    transition: transform 0.3s cubic-bezier(0.16, 1, 0.3, 1), border-color 0.3s, box-shadow 0.3s;
+  }
+
+  .stat-glass:hover {
+    transform: translateY(-4px);
+    border-color: rgba(0,255,148,0.2);
+    box-shadow: 0 20px 50px rgba(0,0,0,0.4), 0 0 30px rgba(0,255,148,0.06);
+  }
+
+  .stat-num {
+    font-family: var(--font-display);
+    font-size: clamp(2rem, 4.5vw, 3rem);
+    font-weight: 800;
+    background: linear-gradient(135deg, #00FF94 0%, #00D4FF 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    line-height: 1;
+    letter-spacing: -0.04em;
+  }
+
+  .stat-text {
+    font-size: clamp(1.4rem, 3vw, 2rem);
+    background: linear-gradient(135deg, #FFB800 0%, #FFD54A 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+
+  .stat-label {
+    font-size: 0.72rem;
+    color: rgba(255,255,255,0.4);
+    margin-top: 0.5rem;
+    letter-spacing: 0.05em;
+  }
+
+  /* ============ PRODUCTS ============ */
+  .sec-head {
+    margin-bottom: 3rem;
+  }
+
+  .prod-cards {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 1.5rem;
+  }
+
+  @media (max-width: 767px) {
+    .prod-cards { grid-template-columns: 1fr; }
+  }
+
+  .prod-card-wrap {
+    perspective: 1200px;
+  }
+
+  .prod-card {
+    position: relative;
+    border-radius: 1.5rem;
+    overflow: hidden;
+    background: rgba(255,255,255,0.04);
+    border: 1px solid rgba(255,255,255,0.08);
+    box-shadow: 0 20px 60px rgba(0,0,0,0.5);
+    transition: box-shadow 0.4s, border-color 0.4s;
+    transform-style: preserve-3d;
+    will-change: transform;
+  }
+
+  .prod-card:hover {
+    border-color: rgba(0,255,148,0.2);
+    box-shadow: 0 30px 90px rgba(0,0,0,0.6), 0 0 0 1px rgba(0,255,148,0.1), 0 0 60px rgba(0,255,148,0.06);
+  }
+
+  .prod-card-img {
+    position: relative;
+    height: 300px;
+    overflow: hidden;
+    background: radial-gradient(ellipse at 50% 60%, rgba(0,255,148,0.06) 0%, rgba(4,9,26,0.6) 100%);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 1.5rem;
+  }
+
+  .prod-card-img img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    filter: drop-shadow(0 12px 32px rgba(0,0,0,0.5));
+    transition: transform 0.7s cubic-bezier(0.16, 1, 0.3, 1), filter 0.5s;
+  }
+
+  .prod-card:hover .prod-card-img img {
+    transform: scale(1.06) translateY(-4px);
+    filter: drop-shadow(0 20px 48px rgba(0,255,148,0.18)) drop-shadow(0 8px 24px rgba(0,0,0,0.5));
+  }
+
+  .prod-card-grade {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(
+      180deg,
+      transparent 40%,
+      rgba(4,9,26,0.55) 100%
+    );
+    pointer-events: none;
+  }
+
+  .prod-card-glass {
+    padding: 2rem;
+    background: rgba(255,255,255,0.03);
+    backdrop-filter: blur(16px);
+    -webkit-backdrop-filter: blur(16px);
+    border-top: 1px solid rgba(255,255,255,0.07);
+  }
+
+  .prod-name {
+    font-family: var(--font-display);
+    font-size: clamp(1.4rem, 2.5vw, 1.9rem);
+    font-weight: 700;
+    color: #FFFFFF;
+    margin: 0.5rem 0 0.75rem;
+    letter-spacing: -0.025em;
+  }
+
+  .prod-desc {
+    font-size: 0.875rem;
+    color: rgba(255,255,255,0.55);
+    line-height: 1.65;
+    max-width: 38ch;
+    margin-bottom: 1rem;
+  }
+
+  .prod-feats {
+    list-style: none;
+    padding: 0;
+    margin: 0 0 1.5rem;
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+  }
+
+  .prod-feat {
+    display: flex;
+    align-items: center;
+    gap: 0.6rem;
+    font-size: 0.82rem;
+    color: rgba(255,255,255,0.5);
+  }
+
+  .feat-dot {
+    width: 5px; height: 5px;
+    border-radius: 50%;
+    background: var(--color-green-400);
+    flex-shrink: 0;
+    box-shadow: 0 0 6px rgba(0,255,148,0.5);
+  }
+
+  .prod-btns {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.75rem;
+  }
+
+  /* ============ WHY US ============ */
+  .why-section {
+    background: rgba(255,255,255,0.02);
+    border-top: 1px solid rgba(255,255,255,0.05);
+    border-bottom: 1px solid rgba(255,255,255,0.05);
+  }
+
+  .why-layout {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 5rem;
+    align-items: start;
+  }
+
+  @media (max-width: 1023px) {
+    .why-layout { grid-template-columns: 1fr; gap: 3rem; }
+  }
+
+  .why-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1rem;
+  }
+
+  @media (max-width: 480px) {
+    .why-grid { grid-template-columns: 1fr; }
+  }
+
+  .why-card {
+    position: relative;
+    background: rgba(255,255,255,0.04);
+    backdrop-filter: blur(16px);
+    -webkit-backdrop-filter: blur(16px);
+    border: 1px solid rgba(255,255,255,0.08);
+    border-radius: 1.25rem;
+    padding: 1.75rem;
+    overflow: hidden;
+    transition: border-color 0.3s, box-shadow 0.3s;
+    transform-style: preserve-3d;
+    will-change: transform;
+    perspective: 800px;
+  }
+
+  .why-card:hover {
+    border-color: rgba(0,255,148,0.2);
+    box-shadow: 0 20px 50px rgba(0,0,0,0.4), 0 0 30px rgba(0,255,148,0.05);
+  }
+
+  .why-icon {
+    color: var(--color-green-400);
+    margin-bottom: 1rem;
+    display: flex;
+  }
+
+  .why-title {
+    font-family: var(--font-display);
+    font-size: 0.95rem;
+    font-weight: 700;
+    color: #FFFFFF;
+    margin-bottom: 0.5rem;
+  }
+
+  .why-desc {
+    font-size: 0.82rem;
+    color: rgba(255,255,255,0.5);
+    line-height: 1.65;
+  }
+
+  /* ============ GALLERY PREVIEW ============ */
+  .sh-row {
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 1rem;
+    margin-bottom: 2rem;
+  }
+
+  .gal-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    grid-auto-rows: 180px;
+    gap: 0.75rem;
+  }
+
+  @media (max-width: 767px) {
+    .gal-grid { grid-template-columns: repeat(2, 1fr); grid-auto-rows: 130px; }
+  }
+
+  .gal-item {
+    position: relative;
+    overflow: hidden;
+    display: block;
+    border-radius: 1rem;
+    border: 1px solid rgba(255,255,255,0.07);
+  }
+
+  .gal-tall { grid-row: span 2; }
+
+  .gal-item img {
+    width: 100%; height: 100%;
+    object-fit: cover;
+    filter: brightness(0.7) saturate(0.9);
+    transition: transform 0.6s cubic-bezier(0.16, 1, 0.3, 1), filter 0.4s;
+  }
+
+  .gal-item:hover img {
+    transform: scale(1.07);
+    filter: brightness(0.95) saturate(1.1);
+  }
+
+  .gal-overlay {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(135deg, rgba(0,255,148,0.08) 0%, rgba(0,212,255,0.05) 100%);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    opacity: 0;
+    transition: opacity 0.3s;
+  }
+
+  .gal-item:hover .gal-overlay { opacity: 1; }
+
+  .gal-icon {
+    width: 2.5rem; height: 2.5rem;
+    background: rgba(255,255,255,0.1);
+    backdrop-filter: blur(10px);
+    border: 1px solid rgba(255,255,255,0.2);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #FFFFFF;
+  }
+
+  /* ============ CTA ============ */
+  .cta-section {
+    padding: clamp(5rem, 10vw, 9rem) 0;
+    background: var(--color-surface);
+    border-top: 1px solid rgba(255,255,255,0.05);
+    position: relative;
+    overflow: hidden;
+  }
+
+  .cta-orb {
+    position: absolute;
+    border-radius: 50%;
+    pointer-events: none;
+  }
+
+  .cta-orb-1 {
+    width: 600px; height: 600px;
+    top: -40%; left: -10%;
+    background: radial-gradient(circle, rgba(0,255,148,0.08) 0%, transparent 65%);
+    animation: orbFloat 20s ease-in-out infinite;
+  }
+
+  .cta-orb-2 {
+    width: 500px; height: 500px;
+    bottom: -40%; right: -10%;
+    background: radial-gradient(circle, rgba(0,212,255,0.06) 0%, transparent 65%);
+    animation: orbFloat2 18s ease-in-out infinite;
+  }
+
+  .cta-glass {
+    max-width: 640px;
+    margin: 0 auto;
+    text-align: center;
+    background: rgba(255,255,255,0.04);
+    backdrop-filter: blur(24px);
+    -webkit-backdrop-filter: blur(24px);
+    border: 1px solid rgba(255,255,255,0.1);
+    border-radius: 2rem;
+    padding: 3.5rem;
+    box-shadow: 0 40px 100px rgba(0,0,0,0.5), inset 0 1px 0 rgba(255,255,255,0.08);
+  }
+
+  @media (max-width: 640px) {
+    .cta-glass { padding: 2.5rem 1.75rem; }
+  }
+
+  .cta-h2 {
+    font-family: var(--font-display);
+    font-size: clamp(2rem, 5vw, 3.5rem);
+    font-weight: 800;
+    color: #FFFFFF;
+    line-height: 1.1;
+    letter-spacing: -0.03em;
+    margin-bottom: 1rem;
+  }
+
+  .cta-desc {
+    font-size: 1rem;
+    color: rgba(255,255,255,0.55);
+    max-width: 38ch;
+    margin: 0 auto 2.5rem;
+    line-height: 1.65;
+  }
+
+  .cta-btns {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 0.875rem;
+    margin-bottom: 1.5rem;
+  }
+
+  .cta-links {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 0.75rem;
+    flex-wrap: wrap;
+  }
+
+  .cta-link {
+    font-size: 0.8rem;
+    color: rgba(255,255,255,0.3);
+    transition: color 0.2s;
+  }
+  .cta-link:hover { color: var(--color-green-400); }
+
+  /* ============ SHARED: SHIMMER + 3D ============ */
+  .card-shimmer {
+    position: absolute;
+    top: 0; left: -60%;
+    width: 40%; height: 100%;
+    background: linear-gradient(90deg, transparent, rgba(255,255,255,0.05), transparent);
+    pointer-events: none;
+    opacity: 0;
+    transform: skewX(-15deg);
+    transition: opacity 0.1s;
+  }
+
+  .prod-card:hover .card-shimmer,
+  .why-card:hover .card-shimmer {
+    opacity: 1;
+    animation: shimmer 0.8s ease forwards;
+  }
+</style>
+
+<script>
+  /* ======= Mouse-Reactive Particle System ======= */
+  const canvas = document.getElementById('hero-canvas') as HTMLCanvasElement | null;
+  const ctx = canvas?.getContext('2d');
+
+  if (canvas && ctx) {
+    let mouse = { x: -9999, y: -9999 };
+
+    const resize = () => {
+      canvas.width  = canvas.offsetWidth;
+      canvas.height = canvas.offsetHeight;
+    };
+    resize();
+    window.addEventListener('resize', resize, { passive: true });
+    canvas.addEventListener('mousemove', (e) => {
+      const r = canvas.getBoundingClientRect();
+      mouse.x = e.clientX - r.left;
+      mouse.y = e.clientY - r.top;
+    });
+    canvas.addEventListener('mouseleave', () => {
+      mouse.x = -9999; mouse.y = -9999;
+    });
+
+    class Fiber {
+      x = 0; y = 0; vx = 0; vy = 0;
+      len = 0; angle = 0; opacity = 0;
+      green = true; baseVx = 0; baseVy = 0;
+
+      constructor() { this.init(true); }
+
+      init(any = false) {
+        this.x     = any ? Math.random() * canvas!.width  : (Math.random() > 0.5 ? -80 : canvas!.width + 80);
+        this.y     = any ? Math.random() * canvas!.height : Math.random() * canvas!.height;
+        this.len   = 15 + Math.random() * 70;
+        this.angle = Math.random() * Math.PI * 2;
+        const sp   = 0.04 + Math.random() * 0.12;
+        this.baseVx = Math.cos(this.angle) * sp;
+        this.baseVy = Math.sin(this.angle) * sp;
+        this.vx = this.baseVx;
+        this.vy = this.baseVy;
+        this.opacity = 0.05 + Math.random() * 0.22;
+        this.green  = Math.random() > 0.3;
+      }
+
+      tick() {
+        /* Mouse repulsion */
+        const dx = this.x - mouse.x;
+        const dy = this.y - mouse.y;
+        const dist = Math.sqrt(dx * dx + dy * dy);
+        if (dist < 130) {
+          const force = (130 - dist) / 130;
+          this.vx += (dx / dist) * force * 0.3;
+          this.vy += (dy / dist) * force * 0.3;
+        }
+        /* Damp back to base velocity */
+        this.vx += (this.baseVx - this.vx) * 0.04;
+        this.vy += (this.baseVy - this.vy) * 0.04;
+
+        this.x += this.vx;
+        this.y += this.vy;
+
+        const pad = 100;
+        if (this.x < -pad || this.x > canvas!.width + pad || this.y < -pad || this.y > canvas!.height + pad) {
+          this.init();
+        }
+      }
+
+      draw() {
+        const ex = this.x + Math.cos(this.angle) * this.len;
+        const ey = this.y + Math.sin(this.angle) * this.len;
+        ctx!.beginPath();
+        ctx!.moveTo(this.x, this.y);
+        ctx!.lineTo(ex, ey);
+        ctx!.strokeStyle = this.green
+          ? `rgba(0, 255, 148, ${this.opacity})`
+          : `rgba(255, 184, 0, ${this.opacity * 0.7})`;
+        ctx!.lineWidth = 0.9;
+        ctx!.lineCap  = 'round';
+        ctx!.stroke();
+      }
+    }
+
+    const fibers: Fiber[] = Array.from({ length: 100 }, () => new Fiber());
+    let raf = 0;
+
+    const loop = () => {
+      ctx!.clearRect(0, 0, canvas!.width, canvas!.height);
+      for (const f of fibers) { f.tick(); f.draw(); }
+      raf = requestAnimationFrame(loop);
+    };
+    loop();
+
+    document.addEventListener('visibilitychange', () => {
+      if (document.hidden) cancelAnimationFrame(raf);
+      else loop();
+    });
+  }
+
+  /* ======= Number Scramble + Count-up ======= */
+  const CHARS = '0123456789';
+
+  function scrambleCount(el: HTMLElement) {
+    const end = parseInt(el.dataset.target ?? '0', 10);
+    const sfx = el.dataset.suffix ?? '';
+    if (!el.dataset.target) return;
+    const dur = 2200;
+    const t0  = performance.now();
+
+    const tick = (now: number) => {
+      const p = Math.min((now - t0) / dur, 1);
+      const eased = 1 - Math.pow(1 - p, 3);
+      const current = Math.floor(eased * end);
+
+      if (p < 0.85) {
+        const rnd = CHARS[Math.floor(Math.random() * CHARS.length)];
+        el.textContent = current + rnd + sfx;
+      } else {
+        el.textContent = current + sfx;
+      }
+      if (p < 1) requestAnimationFrame(tick);
+    };
+    requestAnimationFrame(tick);
+  }
+
+  const statNums = document.querySelectorAll<HTMLElement>('.stat-num[data-target]');
+  const countObs = new IntersectionObserver((entries) => {
+    for (const e of entries) {
+      if (!e.isIntersecting) continue;
+      countObs.unobserve(e.target);
+      scrambleCount(e.target as HTMLElement);
+    }
+  }, { threshold: 0.5 });
+  for (const el of statNums) countObs.observe(el);
+
+  /* ======= 3D Spring Tilt (Product Cards + Why Cards) ======= */
+  if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    const lerp = (a: number, b: number, t: number) => a + (b - a) * t;
+
+    for (const el of document.querySelectorAll<HTMLElement>('.card-3d')) {
+      let tx = 0, ty = 0, cx = 0, cy = 0;
+      let rafId = 0;
+      const isLarge = el.classList.contains('prod-card');
+      const maxDeg = isLarge ? 10 : 8;
+
+      const animate = () => {
+        cx = lerp(cx, tx, 0.08);
+        cy = lerp(cy, ty, 0.08);
+        const dist = Math.sqrt(cx * cx + cy * cy);
+        const liftZ = isLarge ? Math.min(dist * 1.5, 20) : Math.min(dist * 1.2, 12);
+        el.style.transform = `perspective(${isLarge ? 1200 : 900}px) rotateX(${cx}deg) rotateY(${cy}deg) translateZ(${liftZ}px)`;
+        if (Math.abs(cx - tx) > 0.02 || Math.abs(cy - ty) > 0.02) {
+          rafId = requestAnimationFrame(animate);
+        } else {
+          cancelAnimationFrame(rafId);
+        }
+      };
+
+      el.addEventListener('mousemove', (e) => {
+        const r = el.getBoundingClientRect();
+        tx = ((e.clientY - r.top  - r.height / 2) / r.height) * -maxDeg;
+        ty = ((e.clientX - r.left - r.width  / 2) / r.width)  *  maxDeg;
+        cancelAnimationFrame(rafId);
+        rafId = requestAnimationFrame(animate);
+      });
+
+      el.addEventListener('mouseleave', () => {
+        tx = 0; ty = 0;
+        cancelAnimationFrame(rafId);
+        rafId = requestAnimationFrame(animate);
+      });
+    }
+  }
+</script>

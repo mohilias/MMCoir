@@ -1,0 +1,343 @@
+---
+import { site, footer } from '../../config/site';
+import { u } from '../../utils/url';
+---
+
+<footer class="footer-wrap">
+  <!-- Top gradient rule -->
+  <div class="footer-rule"></div>
+
+  <!-- Main Footer -->
+  <div class="container footer-grid">
+
+    <!-- Brand column -->
+    <div class="footer-brand">
+      <a href={u('/')} class="footer-logo" aria-label="MM Coir Products — Home">
+        <img src={u(site.logo)} alt={site.logoAlt} width="48" height="48" class="h-12 w-auto brightness-110" loading="lazy" />
+        <span class="footer-logo-text">{site.name}</span>
+      </a>
+      <p class="footer-about">{footer.about}</p>
+
+      <!-- WhatsApp quick CTA -->
+      <a
+        href={`https://wa.me/${site.contact.whatsapp}`}
+        target="_blank"
+        rel="noopener noreferrer"
+        class="footer-wa-btn"
+        aria-label="WhatsApp us"
+      >
+        <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+          <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/>
+        </svg>
+        Chat on WhatsApp
+      </a>
+    </div>
+
+    <!-- Company links -->
+    <div class="footer-col">
+      <h3 class="footer-col-heading">Company</h3>
+      <ul class="footer-links">
+        {footer.companyLinks.map((link) => (
+          <li>
+            <a href={u(link.href)} class="footer-link">
+              <span class="footer-link-dot"></span>
+              {link.label}
+            </a>
+          </li>
+        ))}
+      </ul>
+    </div>
+
+    <!-- Products -->
+    <div class="footer-col">
+      <h3 class="footer-col-heading">Our Products</h3>
+      <ul class="footer-links">
+        {footer.productLinks.map((link) => (
+          <li>
+            <a href={u(link.href)} class="footer-link">
+              <span class="footer-link-dot"></span>
+              {link.label}
+            </a>
+          </li>
+        ))}
+      </ul>
+
+      <h3 class="footer-col-heading" style="margin-top: 2rem;">Quick Contact</h3>
+      <div class="footer-contact-list">
+        <a href={`tel:${site.contact.phone1.replace(/\s/g,'')}`} class="footer-contact-item">
+          <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M3 5a2 2 0 012-2h3.28a1 1 0 01.948.684l1.498 4.493a1 1 0 01-.502 1.21l-2.257 1.13a11.042 11.042 0 005.516 5.516l1.13-2.257a1 1 0 011.21-.502l4.493 1.498a1 1 0 01.684.949V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z"/>
+          </svg>
+          {site.contact.phone1}
+        </a>
+        <a href={`mailto:${site.contact.email}`} class="footer-contact-item">
+          <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"/>
+          </svg>
+          {site.contact.email}
+        </a>
+        <a href={`https://wa.me/${site.contact.whatsapp}`} target="_blank" rel="noopener noreferrer" class="footer-contact-item">
+          <svg class="w-4 h-4 shrink-0" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/>
+          </svg>
+          WA: {site.contact.whatsappDisplay}
+        </a>
+      </div>
+    </div>
+
+    <!-- Location -->
+    <div class="footer-col">
+      <h3 class="footer-col-heading">Our Location</h3>
+      <div class="footer-location">
+        <div class="footer-location-block">
+          <span class="footer-location-label">Office</span>
+          <address class="footer-address">{site.contact.officeAddress}</address>
+        </div>
+        <div class="footer-location-block">
+          <span class="footer-location-label">Factory</span>
+          <address class="footer-address">{site.contact.factoryAddress}</address>
+        </div>
+        <a
+          href={site.contact.googleMapsUrl}
+          target="_blank"
+          rel="noopener noreferrer"
+          class="footer-maps-link"
+        >
+          <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"/>
+            <path stroke-linecap="round" stroke-linejoin="round" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"/>
+          </svg>
+          Get Directions
+        </a>
+      </div>
+    </div>
+  </div>
+
+  <!-- Bottom bar -->
+  <div class="footer-bottom">
+    <div class="container footer-bottom-inner">
+      <p class="footer-copy">&copy; {new Date().getFullYear()} {site.name}. All rights reserved.</p>
+      <p class="footer-tagline">Manufacturer &amp; Exporter of Premium Coir Products · Coimbatore, India</p>
+    </div>
+  </div>
+</footer>
+
+<style>
+  .footer-wrap {
+    background: linear-gradient(180deg, var(--color-surface) 0%, rgba(2,6,18,1) 100%);
+    position: relative;
+  }
+
+  .footer-rule {
+    height: 1px;
+    background: linear-gradient(90deg, transparent, var(--color-green-400), var(--color-cyan-400), transparent);
+    opacity: 0.4;
+  }
+
+  /* Grid */
+  .footer-grid {
+    display: grid;
+    grid-template-columns: 1.5fr 1fr 1.2fr 1.3fr;
+    gap: 3rem;
+    padding-top: 4rem;
+    padding-bottom: 4rem;
+  }
+
+  @media (max-width: 1023px) {
+    .footer-grid { grid-template-columns: 1fr 1fr; gap: 2.5rem; }
+    .footer-brand { grid-column: 1 / -1; }
+  }
+
+  @media (max-width: 639px) {
+    .footer-grid { grid-template-columns: 1fr; gap: 2rem; }
+  }
+
+  /* Brand */
+  .footer-logo {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.75rem;
+    margin-bottom: 1rem;
+    text-decoration: none;
+  }
+
+  .footer-logo-text {
+    font-family: var(--font-display);
+    font-weight: 700;
+    font-size: 1rem;
+    color: #fff;
+    line-height: 1.2;
+  }
+
+  .footer-about {
+    font-size: 0.8125rem;
+    line-height: 1.75;
+    color: rgba(255,255,255,0.45);
+    max-width: 28ch;
+    margin-bottom: 1.5rem;
+  }
+
+  .footer-wa-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    font-size: 0.8125rem;
+    font-weight: 600;
+    padding: 0.5rem 1rem;
+    border-radius: 999px;
+    border: 1px solid rgba(37,211,102,0.35);
+    color: rgb(37,211,102);
+    background: rgba(37,211,102,0.07);
+    text-decoration: none;
+    transition: background 0.2s, border-color 0.2s, transform 0.2s;
+  }
+
+  .footer-wa-btn:hover {
+    background: rgba(37,211,102,0.14);
+    border-color: rgba(37,211,102,0.55);
+    transform: translateY(-1px);
+  }
+
+  /* Column headings */
+  .footer-col-heading {
+    font-size: 0.6875rem;
+    font-weight: 700;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--color-green-400);
+    margin-bottom: 1.1rem;
+  }
+
+  /* Nav links */
+  .footer-links {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 0.6rem;
+  }
+
+  .footer-link {
+    display: flex;
+    align-items: center;
+    gap: 0.6rem;
+    font-size: 0.875rem;
+    color: rgba(255,255,255,0.5);
+    text-decoration: none;
+    transition: color 0.2s, gap 0.2s;
+  }
+
+  .footer-link:hover {
+    color: rgba(255,255,255,0.9);
+    gap: 0.85rem;
+  }
+
+  .footer-link-dot {
+    width: 4px;
+    height: 4px;
+    border-radius: 50%;
+    background: var(--color-green-400);
+    flex-shrink: 0;
+    transition: transform 0.2s;
+  }
+
+  .footer-link:hover .footer-link-dot {
+    transform: scale(1.6);
+  }
+
+  /* Contact items */
+  .footer-contact-list {
+    display: flex;
+    flex-direction: column;
+    gap: 0.65rem;
+  }
+
+  .footer-contact-item {
+    display: flex;
+    align-items: center;
+    gap: 0.6rem;
+    font-size: 0.8125rem;
+    color: rgba(255,255,255,0.45);
+    text-decoration: none;
+    transition: color 0.2s;
+  }
+
+  .footer-contact-item svg {
+    color: var(--color-green-400);
+    flex-shrink: 0;
+  }
+
+  .footer-contact-item:hover {
+    color: rgba(255,255,255,0.85);
+  }
+
+  /* Location */
+  .footer-location {
+    display: flex;
+    flex-direction: column;
+    gap: 1.25rem;
+  }
+
+  .footer-location-block {
+    display: flex;
+    flex-direction: column;
+    gap: 0.3rem;
+  }
+
+  .footer-location-label {
+    font-size: 0.6875rem;
+    font-weight: 700;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--color-green-400);
+  }
+
+  .footer-address {
+    font-style: normal;
+    font-size: 0.8125rem;
+    line-height: 1.65;
+    color: rgba(255,255,255,0.45);
+  }
+
+  .footer-maps-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+    font-size: 0.8125rem;
+    font-weight: 600;
+    color: var(--color-green-400);
+    text-decoration: none;
+    transition: color 0.2s, gap 0.2s;
+  }
+
+  .footer-maps-link:hover {
+    color: var(--color-cyan-400);
+    gap: 0.6rem;
+  }
+
+  /* Bottom bar */
+  .footer-bottom {
+    border-top: 1px solid rgba(255,255,255,0.06);
+  }
+
+  .footer-bottom-inner {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    padding-top: 1.25rem;
+    padding-bottom: 1.25rem;
+    flex-wrap: wrap;
+  }
+
+  .footer-copy {
+    font-size: 0.75rem;
+    color: rgba(255,255,255,0.3);
+  }
+
+  .footer-tagline {
+    font-size: 0.75rem;
+    color: rgba(255,255,255,0.22);
+  }
+</style>

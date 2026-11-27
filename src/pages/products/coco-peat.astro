@@ -1,0 +1,228 @@
+---
+import Layout from '../../layouts/Layout.astro';
+import { site } from '../../config/site';
+import { getProduct } from '../../config/products';
+import { u } from '../../utils/url';
+
+const product = getProduct('coco-peat')!;
+
+const schema = {
+  "@context": "https://schema.org",
+  "@type": "Product",
+  "name": product.name,
+  "description": product.fullDescription,
+  "image": new URL(u(product.heroImage), site.url).href,
+  "brand": {
+    "@type": "Brand",
+    "name": site.name
+  },
+  "offers": {
+    "@type": "Offer",
+    "availability": "https://schema.org/InStock",
+    "seller": {
+      "@type": "Organization",
+      "name": site.name
+    }
+  }
+};
+---
+
+<Layout
+  title={product.name}
+  description={`${product.shortDescription} Available in customised packaging. Contact MM Coir Products for specifications and pricing.`}
+  schema={schema}
+>
+
+  <!-- Page Hero -->
+  <section class="page-hero" aria-label={product.name}>
+    <div class="container page-hero-content">
+      <nav aria-label="Breadcrumb" class="breadcrumb mb-6">
+        <a href={u('/')}>Home</a>
+        <span class="breadcrumb-sep" aria-hidden="true">›</span>
+        <a href={u('/products/')}>Products</a>
+        <span class="breadcrumb-sep" aria-hidden="true">›</span>
+        <span aria-current="page">{product.name}</span>
+      </nav>
+      <span class="section-label" style="color: var(--color-green-300);">Product Detail</span>
+      <h1 class="text-white mt-2">{product.name}</h1>
+      <p class="text-green-100 mt-4 max-w-xl leading-relaxed">
+        {product.shortDescription}
+      </p>
+      <div class="flex flex-wrap gap-4 mt-8">
+        <a href={u('/contact/')} class="btn btn-gold">Request a Quote</a>
+        <a
+          href={`https://wa.me/${site.contact.whatsapp}?text=Hello%2C%20I'm%20interested%20in%20your%20${encodeURIComponent(product.name)}.%20Please%20send%20specifications%20and%20pricing.`}
+          target="_blank"
+          rel="noopener noreferrer"
+          class="btn btn-whatsapp"
+        >
+          <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/>
+          </svg>
+          WhatsApp Enquiry
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Product Detail -->
+  <section class="section-pad bg-white" aria-labelledby="product-detail-heading">
+    <div class="container">
+      <div class="grid lg:grid-cols-5 gap-14">
+        <!-- Image + Quick Info -->
+        <div class="lg:col-span-2">
+          <div class="sticky top-28">
+            <div class="bg-cream rounded-2xl p-8 flex items-center justify-center min-h-64 mb-6">
+              <img
+                src={u(product.heroImage)}
+                alt={product.heroImageAlt}
+                class="max-h-64 max-w-full object-contain"
+                loading="eager"
+                width="400"
+                height="256"
+              />
+            </div>
+
+            <!-- Gallery thumbnails from actual gallery -->
+            <div class="grid grid-cols-3 gap-2 mb-6">
+              {['/images/gallery/gallery-04.jpg', '/images/gallery/gallery-05.jpg', '/images/gallery/gallery-06.jpg'].map((img, i) => (
+                <div class="rounded-lg overflow-hidden aspect-square border border-gray-200">
+                  <img src={u(img)} alt={`${product.name} ${i + 1}`} class="w-full h-full object-cover" loading="lazy" width="100" height="100" />
+                </div>
+              ))}
+            </div>
+
+            <!-- CTA box -->
+            <div class="rounded-2xl p-6" style="background: rgba(0,255,148,0.08); border: 1px solid rgba(0,255,148,0.22); backdrop-filter: blur(16px);">
+              <h3 class="font-bold text-lg mb-2" style="font-family: var(--font-display); color: #fff;">Interested in this product?</h3>
+              <p class="text-sm mb-5 leading-relaxed" style="color: rgba(255,255,255,0.65);">
+                Contact us for specifications, pricing, and customised packaging options.
+              </p>
+              <div class="flex flex-col gap-3">
+                <a href={u('/contact/')} class="btn btn-gold w-full justify-center">
+                  Request a Quote
+                </a>
+                <a
+                  href={`https://wa.me/${site.contact.whatsapp}?text=Hello%2C%20I'm%20interested%20in%20your%20Coco%20Peat.%20Please%20send%20specifications%20and%20pricing.`}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="btn btn-whatsapp w-full justify-center"
+                >
+                  <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                    <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/>
+                  </svg>
+                  WhatsApp Us
+                </a>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Details -->
+        <div class="lg:col-span-3" id="product-detail-heading">
+          <h2 class="text-3xl font-bold mb-4" style="font-family: var(--font-display);">{product.name}</h2>
+          <p class="text-gray-600 leading-relaxed mb-8">{product.fullDescription}</p>
+
+          <!-- Key Features -->
+          <div class="mb-10">
+            <h3 class="font-bold text-lg mb-5 flex items-center gap-2 text-gray-900">
+              <span class="w-1 h-6 bg-green-600 rounded-full inline-block"></span>
+              Key Properties
+            </h3>
+            <div class="grid sm:grid-cols-2 gap-3">
+              {product.features.map((f) => (
+                <div class="flex items-start gap-3 p-3 rounded-lg bg-green-50">
+                  <svg class="w-5 h-5 text-green-600 shrink-0 mt-0.5" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24" aria-hidden="true">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/>
+                  </svg>
+                  <span class="text-sm text-gray-700">{f}</span>
+                </div>
+              ))}
+            </div>
+          </div>
+
+          <!-- Specifications Table -->
+          <div class="mb-10">
+            <h3 class="font-bold text-lg mb-5 flex items-center gap-2 text-gray-900">
+              <span class="w-1 h-6 bg-green-600 rounded-full inline-block"></span>
+              Technical Specifications
+            </h3>
+            <div class="border border-gray-200 rounded-xl overflow-hidden">
+              <table class="spec-table w-full" aria-label="Coco Peat specifications">
+                <thead>
+                  <tr style="background: rgba(0,255,148,0.12); color: #fff;">
+                    <th class="px-5 py-3 text-left text-sm font-semibold">Parameter</th>
+                    <th class="px-5 py-3 text-left text-sm font-semibold">Value</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  {product.specifications.map((spec) => (
+                    <tr class="border-b border-gray-100 last:border-0 hover:bg-gray-50 transition-colors">
+                      <td class="px-5 py-3.5 font-semibold text-sm text-gray-800">{spec.label}</td>
+                      <td class="px-5 py-3.5 text-sm text-gray-600">{spec.value}</td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            </div>
+            <p class="text-xs text-gray-400 mt-2">
+              * Specifications may vary by batch. Contact us for exact parameters.
+            </p>
+          </div>
+
+          <!-- Applications -->
+          <div class="mb-10">
+            <h3 class="font-bold text-lg mb-5 flex items-center gap-2 text-gray-900">
+              <span class="w-1 h-6 bg-green-600 rounded-full inline-block"></span>
+              Applications
+            </h3>
+            <div class="flex flex-wrap gap-2">
+              {product.applications.map((app) => (
+                <span class="text-sm bg-white border border-green-200 text-green-700 font-medium px-3 py-1.5 rounded-full">
+                  {app}
+                </span>
+              ))}
+            </div>
+          </div>
+
+          <!-- Packaging -->
+          <div>
+            <h3 class="font-bold text-lg mb-5 flex items-center gap-2 text-gray-900">
+              <span class="w-1 h-6 bg-green-600 rounded-full inline-block"></span>
+              Packaging Options
+            </h3>
+            <div class="grid sm:grid-cols-2 gap-3">
+              {product.packaging.map((pkg) => (
+                <div class="flex items-center gap-3 p-3.5 border border-gray-200 rounded-lg bg-white">
+                  <svg class="w-5 h-5 text-brown-500 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true" style="color: var(--color-brown-600);">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M20 7l-8-4-8 4m16 0l-8 4m8-4v10l-8 4m0-10L4 7m8 4v10M4 7v10l8 4"/>
+                  </svg>
+                  <span class="text-sm text-gray-700">{pkg}</span>
+                </div>
+              ))}
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Related Products -->
+  <section class="section-pad" style="background: var(--color-cream);" aria-labelledby="related-heading">
+    <div class="container">
+      <div class="text-center mb-10">
+        <span class="section-label">Also Available</span>
+        <h2 class="section-title" id="related-heading">Related Products</h2>
+      </div>
+      <div class="max-w-sm mx-auto">
+        <div class="card text-center p-8">
+          <img src={u('/images/husk.png')} alt="Coco Husk" class="h-40 object-contain mx-auto mb-5" loading="lazy" width="200" height="160" />
+          <h3 class="font-bold text-xl mb-2" style="font-family: var(--font-display);">Coco Husk</h3>
+          <p class="text-gray-600 text-sm mb-5">Natural coconut husk chips for drainage, aeration, and long-lasting plant support.</p>
+          <a href={u('/products/coco-husk/')} class="btn btn-primary w-full justify-center">View Coco Husk</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+</Layout>

@@ -1,0 +1,185 @@
+---
+import { site } from '../config/site';
+import { u } from '../utils/url';
+import Header from '../components/global/Header.astro';
+import Footer from '../components/global/Footer.astro';
+import WhatsAppFloat from '../components/global/WhatsAppFloat.astro';
+import '../styles/global.css';
+
+interface Props {
+  title: string;
+  description?: string;
+  image?: string;
+  canonical?: string;
+  noindex?: boolean;
+  schema?: Record<string, unknown>;
+}
+
+const {
+  title,
+  description = site.description,
+  image = site.ogImage,
+  canonical,
+  noindex = false,
+  schema,
+} = Astro.props;
+
+const pageTitle = title === site.name ? title : `${title} | ${site.name}`;
+const canonicalURL = canonical ?? new URL(Astro.url.pathname, site.url).href;
+const ogImage = new URL(u(image), site.url).href;
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#04091A" />
+
+    <!-- SEO -->
+    <title>{pageTitle}</title>
+    <meta name="description" content={description} />
+    <meta name="keywords" content={site.seo.keywords} />
+    {(noindex || !site.indexable) && <meta name="robots" content="noindex, nofollow" />}
+    <link rel="canonical" href={canonicalURL} />
+
+    <!-- Open Graph -->
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content={pageTitle} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonicalURL} />
+    <meta property="og:image" content={ogImage} />
+    <meta property="og:site_name" content={site.name} />
+    <meta property="og:locale" content={site.locale} />
+
+    <!-- Twitter -->
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content={pageTitle} />
+    <meta name="twitter:description" content={description} />
+    <meta name="twitter:image" content={ogImage} />
+
+    <!-- Favicon -->
+    <link rel="icon" type="image/png" href={u('/images/MM-coir-logo.png')} />
+
+    <!-- Preconnect -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+
+    <!-- Structured Data -->
+    {schema && (
+      <script type="application/ld+json" set:html={JSON.stringify(schema)} />
+    )}
+
+    <!-- Organization Schema (every page) -->
+    <script type="application/ld+json" set:html={JSON.stringify({
+      "@context": "https://schema.org",
+      "@type": "Organization",
+      "name": site.name,
+      "url": site.url,
+      "logo": new URL(site.logo, site.url).href,
+      "contactPoint": [
+        {
+          "@type": "ContactPoint",
+          "telephone": site.contact.phone1,
+          "contactType": "customer service"
+        }
+      ],
+      "address": {
+        "@type": "PostalAddress",
+        "streetAddress": "405, 6th Street Extn. Gandhipuram",
+        "addressLocality": "Coimbatore",
+        "addressRegion": "Tamil Nadu",
+        "postalCode": "641012",
+        "addressCountry": "IN"
+      },
+      "sameAs": Object.values(site.social).filter(Boolean)
+    })} />
+  </head>
+  <body>
+    <!-- Ambient background orbs (all inner pages) -->
+    <div class="page-orbs" aria-hidden="true">
+      <div class="orb orb-a"></div>
+      <div class="orb orb-b"></div>
+      <div class="orb orb-c"></div>
+    </div>
+    <Header />
+    <main id="main-content">
+      <slot />
+    </main>
+    <Footer />
+    <WhatsAppFloat />
+
+    <script>
+      /* ===== Global: Scroll Reveal ([data-reveal] on every page) ===== */
+      const revealEls = document.querySelectorAll<HTMLElement>('[data-reveal]');
+      if (revealEls.length) {
+        const revObs = new IntersectionObserver((entries) => {
+          for (const e of entries) {
+            if (!e.isIntersecting) continue;
+            e.target.classList.add('revealed');
+            revObs.unobserve(e.target);
+          }
+        }, { threshold: 0.12 });
+        for (const el of revealEls) revObs.observe(el);
+      }
+
+      /* ===== Global: Section-label animate-in ===== */
+      const labels = document.querySelectorAll<HTMLElement>('.section-label');
+      const lblObs = new IntersectionObserver((entries) => {
+        for (const e of entries) {
+          if (!e.isIntersecting) continue;
+          (e.target as HTMLElement).style.animationPlayState = 'running';
+          e.target.classList.add('section-label-animate');
+          lblObs.unobserve(e.target);
+        }
+      }, { threshold: 0.5 });
+      for (const el of labels) {
+        el.style.opacity = '0';
+        lblObs.observe(el);
+      }
+
+      /* ===== Global: Word-reveal for section headings ===== */
+      if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+        function wrapWords(el: HTMLElement) {
+          const walker = document.createTreeWalker(el, NodeFilter.SHOW_TEXT, null);
+          const textNodes: Text[] = [];
+          let node: Node | null;
+          while ((node = walker.nextNode())) textNodes.push(node as Text);
+          for (const textNode of textNodes) {
+            const parts = (textNode.textContent ?? '').split(/(\s+)/);
+            const frag = document.createDocumentFragment();
+            for (const part of parts) {
+              if (/^\s+$/.test(part)) {
+                frag.appendChild(document.createTextNode(part));
+              } else if (part) {
+                const span = document.createElement('span');
+                span.className = 'wr-word';
+                span.textContent = part;
+                frag.appendChild(span);
+              }
+            }
+            textNode.parentNode?.replaceChild(frag, textNode);
+          }
+        }
+
+        const headingTargets = document.querySelectorAll<HTMLElement>('.section-title, .page-hero h1');
+        for (const h of headingTargets) {
+          wrapWords(h);
+          h.classList.add('word-reveal');
+        }
+
+        const wordObs = new IntersectionObserver((entries) => {
+          for (const e of entries) {
+            if (!e.isIntersecting) continue;
+            const words = (e.target as HTMLElement).querySelectorAll<HTMLElement>('.wr-word');
+            words.forEach((w, i) => { w.style.transitionDelay = `${i * 0.07}s`; });
+            e.target.classList.add('animated');
+            wordObs.unobserve(e.target);
+          }
+        }, { threshold: 0.15 });
+
+        for (const h of headingTargets) wordObs.observe(h);
+      }
+    </script>
+  </body>
+</html>
