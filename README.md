@@ -65,6 +65,15 @@ npm run preview    # Preview built site
 
 ## Deployment (Cloudflare Pages)
 
+The live site is https://mmcoir.pages.dev. It is a direct-upload project, so pushing to GitHub does **not** redeploy it. To publish changes:
+
+```bash
+npm run build
+npx wrangler@4 pages deploy dist --project-name mmcoir --branch main
+```
+
+To set up a new project that redeploys on every push instead:
+
 1. Push project to a GitHub/GitLab repository
 2. Create a Cloudflare Pages project, connect the repository
 3. Build command: `npm run build`
