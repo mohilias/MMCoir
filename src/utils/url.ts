@@ -1,5 +1,5 @@
-// import.meta.env.BASE_URL is '/MMCoir/' in production, '/' in dev
-const base = import.meta.env.BASE_URL.replace(/\/$/, ''); // '/MMCoir' or ''
+// Empty when served from the domain root; set only if `base` is added to astro.config
+const base = import.meta.env.BASE_URL.replace(/\/$/, '');
 
 /** Prefix an absolute site path with the deployment base path. */
 export function u(path: string): string {

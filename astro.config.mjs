@@ -4,8 +4,8 @@ import tailwindcss from '@tailwindcss/vite';
 import sitemap from '@astrojs/sitemap';
 
 export default defineConfig({
-  site: 'https://mohilias.github.io/MMCoir',
-  base: '/MMCoir',
+  site: process.env.SITE_URL ?? 'https://mmcoir.pages.dev',
+  output: 'static',
   integrations: [
     sitemap({
       filter: (page) => !page.includes('/404'),

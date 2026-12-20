@@ -5,11 +5,10 @@
   Permissions-Policy: camera=(), microphone=(), geolocation=()
   X-XSS-Protection: 1; mode=block
 
+# Hashed build files never change under the same name
+/_astro/*
+  Cache-Control: public, max-age=31536000, immutable
+
+# Image names are not hashed, so keep the cache short enough for replacements to show
 /images/*
-  Cache-Control: public, max-age=31536000, immutable
-
-/*.css
-  Cache-Control: public, max-age=31536000, immutable
-
-/*.js
-  Cache-Control: public, max-age=31536000, immutable
+  Cache-Control: public, max-age=86400

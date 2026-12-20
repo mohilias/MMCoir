@@ -11,7 +11,6 @@ export const site = {
   name: 'Your Company Name',
   tagline: 'Your Tagline',
   description: 'Your SEO meta description…',
-  url: 'https://yourcompany.com',
   logo: '/images/your-logo.png',
   logoAlt: 'Your Company Logo',
   ogImage: '/images/hero.jpg',
@@ -74,17 +73,9 @@ Edit the `@theme` block in **`src/styles/global.css`**:
 
 ## Step 5 — Update SEO and Site URL
 
-In **`src/config/site.ts`**:
-- Set `site.url` to the new domain
-- Update `site.seo.keywords` with relevant terms for the new company
-
-In **`astro.config.mjs`**:
-```js
-export default defineConfig({
-  site: 'https://newdomain.com',
-  // …
-});
-```
+- Set the `SITE_URL` environment variable to the new domain (see `.env.example`), and change the fallback address in `astro.config.mjs`
+- Update the `Sitemap:` line in `public/robots.txt`
+- Update `site.seo.keywords` in `src/config/site.ts` with relevant terms for the new company
 
 ## Step 6 — Update Redirects
 
@@ -96,7 +87,7 @@ Edit **`public/_redirects`** to match the old URL structure of the previous webs
 - [ ] Product catalogue updated in `src/config/products.ts`
 - [ ] Logo and all images replaced with authorised assets
 - [ ] Brand colours updated in `global.css`
-- [ ] `site.url` updated in `astro.config.mjs` and `site.ts`
+- [ ] `SITE_URL` set for the new domain
 - [ ] `public/robots.txt` updated (`Disallow: /` → `Allow: /`)
 - [ ] Google Maps embed URL added
 - [ ] Social media URLs added

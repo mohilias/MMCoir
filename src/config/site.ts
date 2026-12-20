@@ -15,7 +15,7 @@ export const site = {
   tagline: '100% Natural Coco Peat & Coco Husk Products',
   description:
     'MM Coir Products is a trusted manufacturer and exporter of premium coco peat and coco husk products from Coimbatore, India. We supply 100% organic coir growing media to horticulture and agriculture markets worldwide.',
-  url: 'https://mohilias.github.io/MMCoir',
+  url: import.meta.env.SITE as string,
   locale: 'en_IN',
   /**
    * Demo/staging: false adds <meta name="robots" content="noindex, nofollow"> to every page.

@@ -69,10 +69,10 @@ npm run preview    # Preview built site
 2. Create a Cloudflare Pages project, connect the repository
 3. Build command: `npm run build`
 4. Output directory: `dist`
-5. Set Node version: `22` (env var `NODE_VERSION=22`)
+5. Node version is read from `.node-version`
 6. Connect your custom domain in Cloudflare Pages settings
 7. **Before going live:**
-   - Update `src/config/site.ts` → `site.url` to the actual domain
+   - Set the `SITE_URL` environment variable to the actual domain (default: `https://mmcoir.pages.dev`)
    - Edit `public/robots.txt` → change `Disallow: /` to `Allow: /`
    - Re-deploy
 

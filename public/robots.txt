@@ -3,7 +3,7 @@ User-agent: *
 Disallow: /
 
 # Allow sitemap
-Sitemap: https://mohilias.github.io/MMCoir/sitemap-index.xml
+Sitemap: https://mmcoir.pages.dev/sitemap-index.xml
 
 # Production note:
 # When launching on the live domain, replace "Disallow: /" with "Allow: /"
