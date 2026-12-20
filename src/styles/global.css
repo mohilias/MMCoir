@@ -1,5 +1,5 @@
 /* Google Fonts — must come before @import tailwindcss */
-@import url('https://fonts.googleapis.com/css2?family=Syne:wght@400;500;600;700;800&family=Space+Grotesk:wght@300;400;500;600;700&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100..125,300..800&display=swap');
 
 @import "tailwindcss";
 
@@ -50,8 +50,8 @@
   --color-text-muted: rgba(255, 255, 255, 0.28);
 
   /* Typography */
-  --font-display: 'Syne', system-ui, sans-serif;
-  --font-body:    'Space Grotesk', system-ui, sans-serif;
+  --font-display: 'Archivo', system-ui, sans-serif;
+  --font-body:    'Archivo', system-ui, sans-serif;
 
   /* Radius — rounded for glass aesthetic */
   --radius-sm: 0.5rem;
@@ -222,6 +222,13 @@ h1, h2, h3, h4 {
   line-height: 1.1;
   letter-spacing: -0.02em;
   color: var(--color-text);
+}
+
+/* Display text uses Archivo's wide cut; body text stays at normal width */
+h1, h2, h3, h4,
+.section-title, .footer-logo-text, .hv-val, .stat-num, .app-idx, .app-label-text,
+[style*="--font-display"] {
+  font-stretch: 115%;
 }
 
 h1 { font-size: clamp(2.5rem, 6vw, 4.5rem); font-weight: 700; }
