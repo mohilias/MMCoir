@@ -276,8 +276,8 @@ a { color: inherit; text-decoration: none; }
 }
 
 .section-pad {
-  padding-top:    clamp(5rem, 10vw, 8rem);
-  padding-bottom: clamp(5rem, 10vw, 8rem);
+  padding-top:    clamp(3rem, 5vw, 4.5rem);
+  padding-bottom: clamp(3rem, 5vw, 4.5rem);
 }
 
 .section-label {
